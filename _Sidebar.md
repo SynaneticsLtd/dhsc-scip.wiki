@@ -6,7 +6,6 @@
 - [[Authentication – Overview]]
 - [[Authentication – Configuring Mutual TLS]]
 - [[Authentication – Getting a JSON Web Token]]
-- [[Authentication – Credential Management]]
 
 ## Architecture
 - [[Architecture – Platform Overview]]
