@@ -22,6 +22,12 @@
 - [[Hackdays – Outputs and Demonstrations]]
 - [[Hackday 2026‑XX – Overview and Outputs]]
 
+## FAQs / How Do I…?
+- [[FAQ – Access and Credentials]]
+- [[FAQ – Authentication and Tokens]]
+- [[FAQ – Connectivity and Certificates]]
+- [[FAQ – Test Data and Hackdays]]
+
 ## Reference
 - [[Glossary]]
 - [[External Links and Standards]]
