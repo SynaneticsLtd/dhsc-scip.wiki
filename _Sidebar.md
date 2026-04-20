@@ -21,7 +21,7 @@
 ## Hackdays & Events
 - [[Hackdays – Overview]]
 - [[Hackdays – Outputs and Demonstrations]]
-- [[Hackday 2024‑XX – Overview and Outputs]]
+- [[Hackday 2026‑XX – Overview and Outputs]]
 
 ## Reference
 - [[Glossary]]
