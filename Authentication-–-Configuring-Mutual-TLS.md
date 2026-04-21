@@ -101,6 +101,33 @@ const response = await fetch('https://PLATFORM_ENDPOINT_URL', {
 } as RequestInit)
 ```
 
+Global Undici agent variant:
+
+```typescript
+// Configure once at application startup, then reuse for all fetch calls.
+import { Agent, setGlobalDispatcher } from 'undici';
+
+setGlobalDispatcher(
+    new Agent({
+        connect: {
+            ca: 'ISSUER_CA_PEM',
+            cert: 'CLIENT_CERT_PEM',
+            key: 'CLIENT_KEY_PEM',
+            passphrase: 'CLIENT_KEY_PASSPHRASE',
+            rejectUnauthorized: true
+        }
+    })
+);
+
+const response = await fetch('https://PLATFORM_ENDPOINT_URL', {
+    method: 'GET',
+    headers: {
+        authorization: 'Bearer ACCESS_TOKEN',
+        'content-type': 'application/json'
+    }
+} as RequestInit);
+```
+
 </details>
 
 <details>
