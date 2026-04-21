@@ -43,7 +43,7 @@ You will need to:
 2.  Generate a CSR using the supplied OpenSSL configuration file
 3.  Submit the CSR as part of the onboarding process
 
-> Instructions for generating the CSR using the provided `.cnf` file are included below.
+> You can find instructions for generating the CSR using the provided `.cnf` file on the [[Onboarding – Generating a Certificate Signing Request]] page.
 
 ⚠️ **Important:**  
 The private key and/or passphrase (if used) associated with the CSR must never be shared with the platform.

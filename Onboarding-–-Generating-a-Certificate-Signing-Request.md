@@ -6,15 +6,36 @@ The generated CSR is submitted as part of the onboarding process and is used to 
 
 ### Prerequisites
 
+*   **Provide** your organisation ODS Code and organisation name.
+
 *   **OpenSSL** must be installed on your system  
     Visit <https://www.openssl.org/> for installation instructions appropriate to your operating system.
 
 *   A **platform‑provided OpenSSL configuration file (`.cnf`)**  
-    This file must be used without modification unless explicitly instructed.
+    This file must be used without modification unless explicitly instructed. 
+    
+    For reference, a `.cnf` file will look similar to the following example:
+
+    ```
+    [req]
+    default_bits = 2048
+    prompt = no
+    encrypt_key = yes
+    default_md = sha256
+    distinguished_name = dn
+    [dn]
+    CN = A34005-consumer-client.dhsc.scip.phase2.synanetics.cloud
+    OU = Client P7xaKQXjQfO7UkmmtlpL
+    O = Rosebridge Residential
+    L = London
+    C = GB
+    postalCode = NW1 4DJ
+    emailAddress = contact.name@rosebridge.com
+    ```
 
 ### Generate a Private Key and CSR
 
-1.  Save the provided `.cnf` file to a local directory.
+1.  Save the provided `.cnf` file to a local directory. 
 
 2.  Open a terminal and change to that directory.
 
