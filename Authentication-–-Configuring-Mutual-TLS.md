@@ -45,9 +45,36 @@ Once issued, the client certificate must be presented during the TLS handshake f
 
 - The client certificate is presented at the transport layer, before any HTTP headers are processed. 
 - If a valid certificate is not provided:
-   - The TLS handshake will fail, or
-   - The connection will be terminated before request processing
+  - The TLS handshake will fail, or
+  - The connection will be terminated before request processing
 - Mutual TLS alone does not provide authorisation; it establishes trust and identity only
 
 Application‑level authentication (for example, JSON Web Tokens) is performed after mTLS has succeeded.
+
+### Example Usage
+
+Client certificates are typically configured:
+
+- At the HTTP client level (e.g. libraries, SDKs)
+- In API gateways or reverse proxies
+- In container or platform‑specific networking configurations
+
+The exact configuration will vary depending on the technology stack, but all clients must:
+
+- Present the issued client certificate
+- Present the corresponding private key
+- Trust the platform’s server certificate chain
+
+#### Examples
+
+<details>
+<summary>Typescript/Node</summary>
+
+```typescript
+interface example {
+   cert: 'test'
+}
+```
+
+</details>
 
