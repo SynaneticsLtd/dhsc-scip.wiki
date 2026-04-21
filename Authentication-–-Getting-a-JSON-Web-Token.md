@@ -1,6 +1,6 @@
 ## Overview
 
-This page describes how **Data Consumer systems** obtain a **JSON Web Token (JWT)** for authenticating requests to the Social Care Interoperability Platform (SCIP).
+This page describes how connecting systems obtain a **JSON Web Token (JWT)** for authenticating requests to the Social Care Interoperability Platform (SCIP).
 
 JSON Web Tokens are used for **application‑level authentication and authorisation** and are required for all protected platform API requests.
 
@@ -14,11 +14,9 @@ The platform uses a **two‑stage authentication model**:
 
 A JWT can only be requested once Mutual TLS has been successfully established.
 
-## Token Usage for Data Consumers
+## Token Usage
 
-This section applies **only to Data Consumers**.
-
-Data Consumers use JWTs to access platform APIs for the purpose of **direct care**, in compliance with the platform’s Identity and Access Management (IAM) model.
+Connecting systems use JWTs to access platform APIs for the purpose of **direct care**, in compliance with the platform’s Identity and Access Management (IAM) model.
 
 Each JWT:
 
@@ -29,13 +27,13 @@ Each JWT:
 
 Tokens are validated on every request and are subject to auditing.
 
-## Access Control Model (Data Consumers)
+## Access Control Model
 
-For Data Consumers, the platform enforces **Role‑Based Access Control (RBAC)** using claims embedded within the JWT.
+For connecting systems, the platform enforces **Role‑Based Access Control (RBAC)** using claims embedded within the JWT.
 
 ### Supported Roles
 
-For Data Consumers, the platform uses:
+For all system-platform interactions, the platform uses:
 
 *   **National RBAC Role 4**
 
@@ -43,7 +41,7 @@ This role reflects access to extended information within a shared care context.
 
 ### Supported Reasons for Access
 
-JWTs requested by Data Consumers must include **one of the permitted reasons for access**:
+JWTs requested by connecting systems must include **one of the permitted reasons for access**:
 
 *   **1.1 Direct Care (Emergency)**
 *   **1.2 Direct Care (Non‑Emergency)**
@@ -56,7 +54,7 @@ All access requests:
 
 ## Token Claims (High Level)
 
-A Data Consumer JWT includes claims that identify:
+A connecting system JWT includes claims that identify:
 
 *   The issuing platform
 *   The target audience
@@ -82,7 +80,7 @@ The required client credentials are supplied during onboarding and retrieved fro
 
 ## Example: Requesting a Token (TypeScript)
 
-The following examples demonstrate how to request a JSON Web Token using `Typescript/Node`, `C# (.NET)`, `Python` and `Go`. Each includes **client certificate configuration**.
+The following examples demonstrate how to request a JSON Web Token using `Typescript/Node`, `C# (.NET)`, `Python` and `Go`. Each includes **client certificate configuration (Mutual TLS)**.
 
 > The examples assume Mutual TLS is already configured and working [[Authentication - Configuring Mutual TLS]].
 
@@ -96,7 +94,29 @@ Each request:
 <summary><b>Typescript/Node</b></summary>
 
 ```ts
-// Example to be provided 
+// Example - get a token to trace/validate a subject of care's NHS Number
+// Using node fetch (node.js v21 or higher) with undici Agent and jsonwebtoken: npm install undici jsonwebtoken
+
+import { Agent } from 'undici';
+
+const response = await fetch('https://PLATFORM_ENDPOINT_URL', {
+    method: 'GET',
+    headers: {
+        authorization: 'Bearer ACCESS_TOKEN',
+        'content-type': 'application/json'
+    },
+    dispatcher: new Agent({
+        connect: {
+            ca: 'ISSUER_CA_PEM',
+            cert: 'CLIENT_CERT_PEM',
+            key: 'CLIENT_KEY_PEM',
+            passphrase: 'CLIENT_KEY_PASSPHRASE',
+            rejectUnauthorized: true
+        }
+    })
+} as RequestInit)
+```
+
 ```
 
 </details>
@@ -135,6 +155,64 @@ Token requests may fail if:
 *   Required patient context is missing
 
 Ensure Mutual TLS has been validated before troubleshooting token‑level issues.
+
+## Token Caching and Reuse
+
+JSON Web Tokens are **short‑lived** and may be cached and reused by client applications to avoid requesting a new token for every API call.
+
+However, caching must be implemented **carefully**.
+
+### User‑Scoped Tokens
+
+Each token:
+
+*   Carries **user‑specific state**, including identity, role, reason for access, and patient context
+*   Represents an access decision made **for a specific user and request context**
+
+As a result:
+
+⚠️ **Tokens must be cached and reused only at a user level.**
+
+A token issued for one user:
+
+*   **Must not** be reused for another user
+*   **Must not** be shared across sessions or identities
+*   **Must not** be treated as an organisation‑wide or system‑wide credential
+
+Enforcing correct token scope is the **responsibility of the consuming application**.
+
+### Recommended Caching Approach
+
+When caching tokens, applications should:
+
+*   Cache tokens **per authenticated user**
+*   Associate the token with:
+    *   The user identity
+    *   The permitted role
+    *   The reason for access
+*   Discard cached tokens when:
+    *   The token expires
+    *   The user session ends
+    *   The access context changes (for example, a different patient or reason)
+
+Applications should always check token expiry before reuse and request a new token as required.
+
+### Why This Matters
+
+Incorrect token reuse can result in:
+
+*   Users operating with inappropriate access rights
+*   Actions being incorrectly attributed during audit
+*   Breaches of the platform’s access control model
+
+The platform validates tokens on each request, but **correct token lifecycle management must be enforced by the client application**.
+
+### Summary
+
+✅ Tokens may be cached to improve performance  
+✅ Caching must be **user‑scoped**  
+❌ Tokens must not be shared between users  
+❌ Tokens must not be reused outside their original access context
 
 ## References
 

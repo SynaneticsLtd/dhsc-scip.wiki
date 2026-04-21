@@ -15,6 +15,28 @@ To access the platform, organisations must complete a short onboarding process. 
 
 Once onboarding is complete, your organisation will receive a set of credentials and key material that can be used to authenticate and make requests to the platform.
 
+### Process
+
+```mermaid
+---
+config:
+  layout: dagre
+---
+flowchart LR
+    A(["Start - Begin Onboarding"]) --> B["Send ODS Information"]
+    B --> C["Receive .cnf"]
+    C --> D["Generate CSR"]
+    D --> E["Send CSR"]
+    E --> F["Receive secrets"]
+    F --> G(["End - Onboarding Complete"])
+
+    %% Add the note above "Send ODS Information"
+    noteB[/"Send to scip@synanetics.com"/]
+    noteB -.-> B
+```
+
+> To start the process, simply email scip@synanetics.com with your Organisation ODS Code and Organisation Name
+
 ### What We Need From You
 
 To complete onboarding, the following information and artefacts are required.
