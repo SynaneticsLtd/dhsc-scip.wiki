@@ -1,3 +1,5 @@
+## Overview
+
 The Social Care Interoperability Platform uses Mutual TLS (mTLS) to establish trust between client systems and the central platform.
 
 Mutual TLS ensures that:
@@ -65,12 +67,175 @@ The exact configuration will vary depending on the technology stack, but all cli
 - Present the corresponding private key
 - Trust the platform’s server certificate chain
 
-<details open>
+In all of the following examples, replace placeholder values (for example, PLATFORM_ENDPOINT_URL, ACCESS_TOKEN, and certificate/key values or paths) before running code. 
+
+Other pertinent information:
+
+- Key material is issued by the platform in `.pem` format. 
+- Private key passphrases are optional but encouraged.
+- The platform CA (ISSUER_CA_PEM) certificate will be provided.
+
+<details>
 <summary><b>Typescript/Node</b></summary>
 
 ```typescript
-interface example {
-   cert: 'test'
+// Using node fetch (node.js v21 or higher) with undici Agent: npm install undici
+
+import { Agent } from 'undici';
+
+const response = await fetch('https://PLATFORM_ENDPOINT_URL', {
+    method: 'GET',
+    headers: {
+        authorization: 'Bearer ACCESS_TOKEN',
+        'content-type': 'application/json'
+    },
+    dispatcher: new Agent({
+        connect: {
+            ca: 'ISSUER_CA_PEM',
+            cert: 'CLIENT_CERT_PEM',
+            key: 'CLIENT_KEY_PEM',
+            passphrase: 'CLIENT_KEY_PASSPHRASE',
+            rejectUnauthorized: true
+        }
+    })
+} as RequestInit)
+```
+
+</details>
+
+<details>
+<summary><b>C# (.NET)</b></summary>
+
+```csharp
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Security.Cryptography.X509Certificates;
+
+var url = "https://PLATFORM_ENDPOINT_URL";
+var accessToken = "ACCESS_TOKEN";
+
+var caCertificate = X509Certificate2.CreateFromPemFile("ISSUER_CA_PEM_PATH");
+var clientCertificate = X509Certificate2.CreateFromEncryptedPemFile(
+    "CLIENT_CERT_PEM_PATH",
+    "CLIENT_KEY_PEM_PATH",
+    "CLIENT_KEY_PASSPHRASE");
+
+var handler = new HttpClientHandler();
+handler.ClientCertificates.Add(clientCertificate);
+
+handler.ServerCertificateCustomValidationCallback = (_, serverCert, _, _) =>
+{
+    if (serverCert is null) return false;
+
+    using var chain = new X509Chain();
+    chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+    chain.ChainPolicy.TrustMode = X509ChainTrustMode.CustomRootTrust;
+    chain.ChainPolicy.CustomTrustStore.Add(caCertificate);
+    return chain.Build(serverCert);
+};
+
+using var httpClient = new HttpClient(handler);
+using var request = new HttpRequestMessage(HttpMethod.Get, url);
+request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+using var response = await httpClient.SendAsync(request);
+response.EnsureSuccessStatusCode();
+```
+
+</details>
+
+<details>
+<summary><b>Python</b></summary>
+
+```python
+import httpx
+import ssl
+
+url = "https://PLATFORM_ENDPOINT_URL"
+access_token = "ACCESS_TOKEN"
+
+ssl_context = ssl.create_default_context(cafile="ISSUER_CA_PEM_PATH")
+ssl_context.load_cert_chain(
+    certfile="CLIENT_CERT_PEM_PATH",
+    keyfile="CLIENT_KEY_PEM_PATH",
+    password="CLIENT_KEY_PASSPHRASE",
+)
+
+with httpx.Client(verify=ssl_context) as client:
+    response = client.get(
+        url,
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Content-Type": "application/json",
+        },
+    )
+    response.raise_for_status()
+```
+
+</details>
+
+<details>
+<summary><b>Go</b></summary>
+
+```go
+package main
+
+import (
+    "crypto/tls"
+    "crypto/x509"
+    "fmt"
+    "io"
+    "net/http"
+    "os"
+)
+
+func main() {
+    caPEM, err := os.ReadFile("ISSUER_CA_PEM_PATH")
+    if err != nil {
+        panic(err)
+    }
+
+    rootCAs := x509.NewCertPool()
+    if ok := rootCAs.AppendCertsFromPEM(caPEM); !ok {
+        panic("failed to parse issuer CA")
+    }
+
+    cert, err := tls.LoadX509KeyPair(
+        "CLIENT_CERT_PEM_PATH",
+        "CLIENT_KEY_PEM_PATH",
+    )
+    if err != nil {
+        panic(err)
+    }
+
+    client := &http.Client{
+        Transport: &http.Transport{
+            TLSClientConfig: &tls.Config{
+                RootCAs:      rootCAs,
+                Certificates: []tls.Certificate{cert},
+                MinVersion:   tls.VersionTLS12,
+            },
+        },
+    }
+
+    req, err := http.NewRequest("GET", "https://PLATFORM_ENDPOINT_URL", nil)
+    if err != nil {
+        panic(err)
+    }
+
+    req.Header.Set("Authorization", "Bearer ACCESS_TOKEN")
+    req.Header.Set("Content-Type", "application/json")
+
+    resp, err := client.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer resp.Body.Close()
+
+    body, _ := io.ReadAll(resp.Body)
+    fmt.Println(resp.Status)
+    fmt.Println(string(body))
 }
 ```
 
