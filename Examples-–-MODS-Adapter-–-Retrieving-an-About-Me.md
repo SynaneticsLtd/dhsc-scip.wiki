@@ -36,6 +36,34 @@ This example follows the sequence below:
 
 Each step is outlined in more detail in the sections that follow.
 
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client as Consuming Application
+    participant IAM as SCIP Token Endpoint (IAM)
+    participant Platform as SCIP FHIR Platform API
+    participant MODS as MODS Adapter (Optional)
+
+    Note over Client,IAM: Step 1: Obtain JWT over mTLS
+    Client->>IAM: POST token request (mTLS + client credentials + signed assertion)
+    IAM-->>Client: 200 OK + access_token (JWT)
+
+    Note over Client,Platform: Step 2: Retrieve About Me from platform over mTLS
+    Client->>Platform: GET Observation query (mTLS + Authorization: Bearer access_token)
+    Platform-->>Client: FHIR About Me response
+
+    alt Transform response via MODS Adapter
+        Note over Client,MODS: Step 3 (Optional): Transform FHIR to MODS model over mTLS
+        Client->>MODS: POST StructureMap/$transform (mTLS + Authorization: Bearer access_token + FHIR payload)
+        MODS-->>Client: MODS About Me payload
+        Note over Client: Step 4: Return transformed result to caller/UI
+    else Skip transform
+        Note over Client: Step 3: Use raw FHIR response directly
+    end
+
+    Client-->>Client: Return final About Me result to client application/UI
+```
+
 ## Step‑by‑Step Example
 
 ### Step 1: Confirm Onboarding and Connectivity
