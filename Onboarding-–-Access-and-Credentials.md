@@ -21,21 +21,22 @@ Once onboarding is complete, your organisation will receive a set of credentials
 ---
 config:
   layout: dagre
+  theme: neo
+  fontFamily: '''Open Sans Variable'', sans-serif'
+  themeVariables:
+    fontFamily: '''Open Sans Variable'', sans-serif'
 ---
-flowchart LR
+flowchart TB
     A(["Start - Begin Onboarding"]) --> B["Send ODS Information"]
     B --> C["Receive .cnf"]
     C --> D["Generate CSR"]
     D --> E["Send CSR"]
     E --> F["Receive secrets"]
     F --> G(["End - Onboarding Complete"])
-
-    %% Add the note above "Send ODS Information"
-    noteB[/"Send to scip@synanetics.com"/]
-    noteB -.-> B
+    noteB[/"send to scip@synanetics.com"/] -.-> B
 ```
 
-> To start the process, simply email scip@synanetics.com with your Organisation ODS Code and Organisation Name
+> To start the process, simply email scip@synanetics.com with your **Organisation ODS Code** and **Organisation Name**
 
 ### What We Need From You
 
