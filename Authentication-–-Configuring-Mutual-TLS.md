@@ -1,0 +1,30 @@
+# Authentication - Configuring Mutual TLS
+
+The Social Care Interoperability Platform uses Mutual TLS (mTLS) to establish trust between client systems and the central platform.
+
+Mutual TLS ensures that:
+
+- The client can verify it is communicating with the genuine platform
+- The platform can verify the identity of the client system making requests
+
+This page describes how client certificates are issued and how they are used when making HTTP requests.
+
+---
+
+## What is Mutual TLS?
+
+Mutual TLS is an extension of standard TLS where both parties present X.509 certificates during the TLS handshake.
+
+In addition to the platform presenting its server certificate, client systems must present a client certificate that uniquely identifies the consuming system or organisation.
+
+Requests that are not made using a valid client certificate will be rejected at the transport layer and will not reach application‑level authentication.
+
+## Client Certificates
+
+### Certificate Issuance Model
+
+Client certificates are issued by the central platform.
+
+To request a client certificate, clients must generate and submit a Certificate Signing Request (CSR). The CSR is used by the platform to create and sign a certificate that is trusted by platform services.
+
+The private key associated with the CSR remains with the client and must be kept secure.
