@@ -2,7 +2,8 @@
 - [[FAQ – Access and Credentials]]
 - [[FAQ – Authentication and Tokens]]
 - [[FAQ – Connectivity and Certificates]]
-- [[FAQ – Test Data and Hackdays]]
+- [[FAQ – Hackdays]]
+- [[FAQ – Hackdays]]
 
 ## Getting Started
 - [[Getting Started]]
@@ -16,18 +17,22 @@
 
 ## Architecture
 - [[Architecture – Platform Overview]]
-- [[Architecture – Adult Social Care and MODS]]
-- [[Architecture – Data Standards and Interfaces]]
+- [[Architecture – Adult Social Care and the MODS Adapter]]
+- [[Architecture – FHIR]]
 
 ## Data & Test Resources
 - [[Data – Test Data Overview]]
-- [[Data – Shared and Ad-hoc Datasets]]
 - [[Data – Hackday Test Data]]
+
+## Examples & Patterns
+- [[Examples – MODS Adapter - Registering a Patient]]
+- [[Examples – MODS Adapter - Tracing a Patient's NHS Number]]
+- [[Examples – MODS Adapter - Using the platform to retreive an About Me]]
 
 ## Hackdays & Events
 - [[Hackdays – Overview]]
-- [[Hackdays – Outputs and Demonstrations]]
-- [[Hackday 2026‑XX – Overview and Outputs]]
+- [[Hackday May 2026 – Overview, Plan and Outputs]]
+
 ## Reference
 - [[Glossary]]
 - [[External Links and Standards]]
