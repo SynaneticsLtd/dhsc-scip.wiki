@@ -98,15 +98,15 @@ If any credential is believed to be compromised, this should be reported immedia
 
 ## Next Steps
 
-1. [Generate your Certificate Signing Request (CSR)](Onboarding - Generating-a-Certificate-Signing-Request)
+1.  Generate your Certificate Signing Request 
+    See: [[Onboarding - Generating-a-Certificate-Signing-Request]]
 
 After onboarding is complete:
 
-1.  Configure Mutual TLS  
+2.  Configure Mutual TLS  
     See [[Authentication – Configuring Mutual TLS]]
 
-2.  Request an access token  
+3.  Request an access token  
     See [[Authentication – Getting a JSON Web Token]]
 
-3.  Begin making authenticated requests to the platform
-
+4.  Begin making authenticated requests to the platform

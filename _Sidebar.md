@@ -7,6 +7,7 @@
 ## Getting Started
 - [[Getting Started]]
 - [[Onboarding – Access and Credentials]]
+- [[Onboarding - Generating a Certificate Signing Request]]
 
 ## Authentication & Security
 - [[Authentication – Overview]]
