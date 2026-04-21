@@ -70,6 +70,9 @@ The secrets record will include:
 *   **Authentication secret**  
     A secret used when requesting access tokens
 
+*   **JSON Web Token siging key**  
+    A `.pem` formatted private key that will use to sign JWT claims/assertions.
+
 All credentials should be handled securely and accessed only by systems or individuals who require them.
 
 ## Using the Provided Credentials
