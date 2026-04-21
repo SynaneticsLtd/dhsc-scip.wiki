@@ -81,7 +81,7 @@ When submitting a CSR by email:
     scip@synanetics.com
 
 ⚠️ **Important:**  
-The private key and/or passphrase (if used) associated with the CSR must never be shared with the platform.
+The private key and/or passphrase (if used) associated with the CSR must never be shared with the platform. SCIP will never ask you for private keys, passphrases or other credentials required to access the platform.
 
 #### What We Will Provide
 

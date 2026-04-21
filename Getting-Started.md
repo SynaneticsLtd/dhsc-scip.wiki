@@ -53,7 +53,7 @@ At a high level, this involves:
 *   Generating a CSR using the provided `.cnf` file
 *   Submitting the CSR to the platform as part of onboarding
 
-⚠️ The private key generated during this process **must never be shared**.
+⚠️ The private key generated during this process **must never be shared**. SCIP will never ask you for private keys, passphrases or other credentials required to access the platform.
 
 Detailed, OpenSSL‑only instructions are provided separately.
 

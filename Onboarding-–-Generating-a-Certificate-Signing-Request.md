@@ -71,11 +71,23 @@ This allows you to confirm that:
 
 ### Submitting the CSR
 
-*   **Submit the `.csr` file** as part of the onboarding process
+*   **Submit the `.csr` file** as part of the onboarding process (scip@synanetics.com)
 *   **Do not share the `.key` file**
 
+#### Recommended Email Handling
+
+When submitting a CSR by email:
+
+*   Attach the .csr file as a file attachment
+*   Do not paste CSR contents into the email body unless explicitly requested
+*   Use a clear and unambiguous filename (for example including your ODS code)
+*   Send the email only to the official onboarding address
+
+> **Onboarding email address**
+    scip@synanetics.com
+
 ⚠️ **Important:**  
-The `.key` file contains your private key and must be stored securely. It must never be shared with the platform or any third party.
+The `.key` file contains your private key and must be stored securely. It must never be shared with the platform or any third party. SCIP will never ask you for private keys, passphrases or other credentials required to access the platform.
 
 ### Optional: Protecting the Private Key with a Passphrase
 
