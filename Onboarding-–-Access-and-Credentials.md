@@ -76,8 +76,8 @@ All credentials should be handled securely and accessed only by systems or indiv
 
 The materials in the secrets record are required to:
 
-*   \[\[Authentication – Getting a JSON Web Token]]
-*   \[\[Make requests to the platform]]
+*   [[Authentication – Getting a JSON Web Token]]
+*   [[Make requests to the platform]]
 
 Mutual TLS must be configured using the issued client certificate before attempting to request a token.
 
@@ -98,8 +98,8 @@ If any credential is believed to be compromised, this should be reported immedia
 
 ## Next Steps
 
-1.  Generate your Certificate Signing Request 
-    See: [[Onboarding - Generating-a-Certificate-Signing-Request]]
+1.  Generate your Certificate Signing Request
+    See: [[Onboarding – Generating-a-Certificate-Signing-Request]]
 
 After onboarding is complete:
 
