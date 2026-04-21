@@ -1,4 +1,4 @@
-## FAQs / How Do I…?
+## FAQs
 - [[FAQ – Access and Credentials]]
 - [[FAQ – Authentication and Tokens]]
 - [[FAQ – Connectivity and Certificates]]
