@@ -78,11 +78,11 @@ To request a token, your system must:
 
 The required client credentials are supplied during onboarding and retrieved from your organisation’s secrets record.
 
-## Example: Requesting a Token (TypeScript)
+## Examples: Requesting a Token
 
 The following examples demonstrate how to request a JSON Web Token using `Typescript/Node`, `C# (.NET)`, `Python` and `Go`. Each includes **client certificate configuration (Mutual TLS)**.
 
-> The examples assume Mutual TLS is already configured and working [[Authentication - Configuring Mutual TLS]].
+> The examples assume Mutual TLS is already configured and working [[Authentication – Configuring Mutual TLS]].
 
 Each request:
 
