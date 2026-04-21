@@ -56,8 +56,6 @@ This command will generate two files:
 *   `<<filename>>.key` — **your private key**
 *   `<<filename>>.csr` — **the certificate signing request**
 
-***
-
 ### Verify the CSR
 
 After generating the CSR, verify its contents by running:
@@ -124,6 +122,107 @@ This will again generate:
 *   ✅ Store the **`.key` file securely**
 *   ❌ Do not share the private key
 *   ❌ Do not commit keys to source control
+
+## How to Confirm Mutual TLS Is Working (OpenSSL Validation Checklist)
+
+Once your client certificate has been issued and configured, you can use **OpenSSL only** to validate that Mutual TLS is functioning correctly.
+
+### 1. Verify the Client Certificate and Private Key Match
+
+Confirm that the private key corresponds to the issued client certificate.
+
+```bash
+openssl x509 -noout -modulus -in client.crt | openssl md5
+openssl rsa -noout -modulus -in client.key | openssl md5
+```
+
+✅ The output hashes **must match**.  
+If they do not, the certificate and private key are not a valid pair.
+
+### 2. Verify the Client Certificate Chain
+
+Ensure the client certificate chains correctly to the issuer CA provided during onboarding.
+
+```bash
+openssl verify -CAfile issuer-ca.crt client.crt
+```
+
+✅ Expected output:
+
+```text
+client.crt: OK
+```
+
+If verification fails, check that:
+
+*   The correct issuer CA certificate is being used
+*   Any intermediate certificates are included if required
+
+### 3. Establish an mTLS Connection Using OpenSSL
+
+Use `openssl s_client` to perform a full TLS handshake while presenting the client certificate.
+
+```bash
+openssl s_client \
+  -connect https://mods.dscrs.phase2.scip.synanetics.cloud:443 \
+  -cert client.crt \
+  -key client.key \
+  -CAfile issuer-ca.crt
+```
+
+✅ Successful indicators:
+
+*   The TLS handshake completes without error
+*   The server certificate is verified
+*   No handshake or alert failures are shown
+
+### 4. Confirm the Client Certificate Is Presented
+
+In the output from `openssl s_client`, check for a section similar to:
+
+```text
+Acceptable client certificate CA names
+```
+
+and confirm that:
+
+*   The handshake does **not** terminate due to a missing client certificate
+*   No messages such as `handshake failure` or `certificate required` appear
+
+### 5. Check for Common Failure Indicators
+
+If mTLS is **not** working, OpenSSL commonly reports:
+
+*   `tlsv1 alert bad certificate`
+*   `handshake failure`
+*   `no certificate returned`
+*   `unable to verify the first certificate`
+
+These usually indicate:
+
+*   An incorrect or missing client certificate
+*   A mismatched private key
+*   Incorrect CA trust configuration
+
+### 6. Validate Before Requesting a Token
+
+Do **not** attempt to request a JSON Web Token until:
+
+*   The OpenSSL handshake completes successfully
+*   The client certificate and key pair are verified
+
+Once confirmed, proceed to:
+
+*   [[Authentication – Getting a JSON Web Token]]
+
+### Summary Checklist
+
+✅ Client certificate and private key match  
+✅ Client certificate verifies against issuer CA  
+✅ OpenSSL TLS handshake completes successfully  
+✅ No certificate‑related TLS alerts
+
+If all checks pass, Mutual TLS is correctly configured.
 
 ## Troubleshooting and Common CSR Issues
 
