@@ -1,4 +1,4 @@
-**The Social Care Interoperability Platform uses Mutual TLS (mTLS) to establish trust between client systems and the central platform.**
+The Social Care Interoperability Platform uses Mutual TLS (mTLS) to establish trust between client systems and the central platform.
 
 Mutual TLS ensures that:
 
@@ -35,5 +35,19 @@ The process is broadly:
 3. Submit the CSR to the platform onboarding or support process
 4. Receive a signed client certificate from the platform
 
-> The exact submission mechanism and points of contact are described in [[Onboarding – Access-and-Credentials]]
+> The exact submission mechanism and points of contact are described in [[Onboarding – Access and Credentials]]
+
+## Using Client Certificates with HTTP Requests
+
+Once issued, the client certificate must be presented during the TLS handshake for all HTTPS requests to protected platform endpoints.
+
+## General Behaviour
+
+- The client certificate is presented at the transport layer, before any HTTP headers are processed. 
+- If a valid certificate is not provided:
+   - The TLS handshake will fail, or
+   - The connection will be terminated before request processing
+- Mutual TLS alone does not provide authorisation; it establishes trust and identity only
+
+Application‑level authentication (for example, JSON Web Tokens) is performed after mTLS has succeeded.
 
