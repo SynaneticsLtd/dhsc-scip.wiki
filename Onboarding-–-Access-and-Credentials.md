@@ -64,9 +64,21 @@ You will need to:
 
 1.  Generate a private key (to be retained securely by your organisation)
 2.  Generate a CSR using the supplied OpenSSL configuration file
-3.  Submit the CSR as part of the onboarding process
+3.  Submit the CSR as part of the onboarding process (scip@synanetics.com)
 
 > You can find instructions for generating the CSR using the provided `.cnf` file on the [[Onboarding – Generating a Certificate Signing Request]] page.
+
+#### Recommended Email Handling
+
+When submitting a CSR by email:
+
+*   Attach the .csr file as a file attachment
+*   Do not paste CSR contents into the email body unless explicitly requested
+*   Use a clear and unambiguous filename (for example including your ODS code)
+*   Send the email only to the official onboarding address
+
+> **Onboarding email address**
+    scip@synanetics.com
 
 ⚠️ **Important:**  
 The private key and/or passphrase (if used) associated with the CSR must never be shared with the platform.

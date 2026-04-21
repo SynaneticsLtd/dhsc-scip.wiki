@@ -63,10 +63,22 @@ Detailed, OpenSSL‑only instructions are provided separately.
 
 Once generated:
 
-*   Submit the **`.csr` file** to the SCIP onboarding team
+*   Submit the **`.csr` file** to the SCIP onboarding team (scip@synanetics.com)
 *   Retain the **`.key` file** securely within your organisation
 
 After processing, the platform will complete onboarding and provision credentials.
+
+### Recommended Email Handling
+
+When submitting a CSR by email:
+
+*   Attach the .csr file as a file attachment
+*   Do not paste CSR contents into the email body unless explicitly requested
+*   Use a clear and unambiguous filename (for example including your ODS code)
+*   Send the email only to the official onboarding address
+
+> **Onboarding email address**
+    scip@synanetics.com
 
 ## Step 5: Receive Platform Credentials and Certificates
 
