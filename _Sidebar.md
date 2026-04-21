@@ -3,7 +3,6 @@
 - [[FAQ – Authentication and Tokens]]
 - [[FAQ – Connectivity and Certificates]]
 - [[FAQ – Hackdays]]
-- [[FAQ – Hackdays]]
 
 ## Getting Started
 - [[Getting Started]]
