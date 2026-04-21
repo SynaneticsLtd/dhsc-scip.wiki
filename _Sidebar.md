@@ -15,15 +15,16 @@
 - [[Authentication – Getting a JSON Web Token]]
 
 ## Architecture
-- [[Architecture – Platform Overview]]
-- [[Architecture – Adult Social Care and the MODS Adapter]]
-- [[Architecture – FHIR]]
+- [[Architecture – Overview]]
+- [[Architecture – Platform]]
+- [[Architecture – MODS Adapter]]
 
 ## Data & Test Resources
 - [[Data – Test Data Overview]]
 - [[Data – Hackday Test Data]]
 
 ## Examples & Patterns
+- [[Examples – Overview]]
 - [[Examples – MODS Adapter - Registering a Patient]]
 - [[Examples – MODS Adapter - Tracing a Patient's NHS Number]]
 - [[Examples – MODS Adapter - Using the platform to retreive an About Me]]
