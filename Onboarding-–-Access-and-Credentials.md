@@ -1,1 +1,112 @@
 # Overview
+
+This page describes the information required to onboard an organisation to the Social Care Interoperability Platform (SCIP) and outlines what will be provided once onboarding is complete.
+
+Onboarding establishes organisational identity, enables secure authentication, and ensures that systems can interact with the platform in a trusted and controlled way.
+
+## Onboarding
+
+To access the platform, organisations must complete a short onboarding process. This allows the platform to:
+
+*   Identify the consuming organisation
+*   Issue client certificates for Mutual TLS (mTLS)
+*   Provision credentials required to obtain access tokens
+*   Enable secure access to platform APIs and services
+
+Once onboarding is complete, your organisation will receive a set of credentials and key material that can be used to authenticate and make requests to the platform.
+
+### What We Need From You
+
+To complete onboarding, the following information and artefacts are required.
+
+#### "Official" Organisation Details
+
+We require:
+
+*   **ODS Code**  
+    The Organisation Data Service (ODS) code for your organisation
+
+*   **Organisation name**  
+    The organisation name **as recorded against the ODS code**
+
+This information is used to uniquely identify your organisation within the platform.
+
+#### Certificate Signing Request (CSR)
+
+Client certificates used for Mutual TLS are issued by the central platform. To request a certificate, you must provide a **Certificate Signing Request (CSR)**.
+
+The CSR must be generated using the **provided OpenSSL configuration (`.cnf`) file** to ensure consistency and the correct certificate extensions.
+
+You will need to:
+
+1.  Generate a private key (to be retained securely by your organisation)
+2.  Generate a CSR using the supplied OpenSSL configuration file
+3.  Submit the CSR as part of the onboarding process
+
+> Instructions for generating the CSR using the provided `.cnf` file are included below.
+
+⚠️ **Important:**  
+The private key and/or passphrase (if used) associated with the CSR must never be shared with the platform.
+
+#### What We Will Provide
+
+Once onboarding is complete and your CSR has been processed, we will provide a **secure link** to a secrets record for your organisation.
+
+This secrets record will contain the credentials and materials required to access the platform.
+
+##### Secrets Record Contents
+
+The secrets record will include:
+
+*   **Client public certificate**  
+    The signed client certificate issued by the platform
+
+*   **Issuer CA certificate**  
+    The certificate authority used to validate the client certificate chain
+
+*   **Client ID**  
+    An identifier associated with your organisation’s client registration
+
+*   **Authentication secret**  
+    A secret used when requesting access tokens
+
+All credentials should be handled securely and accessed only by systems or individuals who require them.
+
+## Using the Provided Credentials
+
+The materials in the secrets record are required to:
+
+*   \[\[Authentication – Getting a JSON Web Token]]
+*   \[\[Make requests to the platform]]
+
+Mutual TLS must be configured using the issued client certificate before attempting to request a token.
+
+Application‑level requests to the platform require both:
+
+*   A successful mTLS connection
+*   A valid access token included with each request
+
+## Security Responsibilities
+
+Organisations are responsible for:
+
+*   Secure storage of private keys, certificates, and secrets
+*   Preventing unauthorised access to credentials
+*   Rotating or revoking credentials when instructed or if compromise is suspected
+
+If any credential is believed to be compromised, this should be reported immediately.
+
+## Next Steps
+
+1. [Generate your Certificate Signing Request (CSR)](Onboarding - Generating-a-Certificate-Signing-Request)
+
+After onboarding is complete:
+
+1.  Configure Mutual TLS  
+    See [[Authentication – Configuring Mutual TLS]]
+
+2.  Request an access token  
+    See [[Authentication – Getting a JSON Web Token]]
+
+3.  Begin making authenticated requests to the platform
+
