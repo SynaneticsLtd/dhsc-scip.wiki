@@ -37,7 +37,7 @@ The process is broadly:
 
 > The exact submission mechanism and points of contact are described in [[Onboarding – Access and Credentials]]
 
-## Using Client Certificates with HTTP Requests
+## Using Client Certificates with HTTPS Requests
 
 Once issued, the client certificate must be presented during the TLS handshake for all HTTPS requests to protected platform endpoints.
 
@@ -75,4 +75,34 @@ interface example {
 ```
 
 </details>
+
+## Relationship to Token-Based Authentication
+
+Mutual TLS is a prerequisite for obtaining and using access tokens.
+
+Once mTLS is correctly configured:
+
+- The client can request a JSON Web Token (JWT)
+- The token is then included in HTTP requests for application‑level authentication and authorisation
+
+For details, see: [[Authentication – Getting a JSON Web Token]]
+
+## Security Considerations
+
+- Private keys must be stored securely and never shared
+- Certificates should be rotated in line with platform guidance
+- Compromised certificates must be reported and revoked as soon as possible
+- Client certificates should not be embedded directly in application source code
+
+## Troubleshooting
+
+Common issues when configuring Mutual TLS include:
+
+- Incorrect certificate chain or missing intermediates
+- Mismatched private key and certificate
+- Expired or revoked certificates
+- TLS configuration that does not present the client certificate
+
+If you encounter issues during setup, ensure onboarding steps have been completed and refer to the credential management guidance.
+
 
