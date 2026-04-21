@@ -6,6 +6,7 @@
 
 ## Getting Started
 - [[Getting Started]]
+- [[Endpoints]]
 - [[Onboarding – Access and Credentials]]
 - [[Onboarding – Generating a Certificate Signing Request]]
 
