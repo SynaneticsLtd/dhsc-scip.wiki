@@ -1,5 +1,3 @@
-# Authentication - Configuring Mutual TLS
-
 The Social Care Interoperability Platform uses Mutual TLS (mTLS) to establish trust between client systems and the central platform.
 
 Mutual TLS ensures that:
