@@ -124,3 +124,151 @@ This will again generate:
 *   ✅ Store the **`.key` file securely**
 *   ❌ Do not share the private key
 *   ❌ Do not commit keys to source control
+
+## Troubleshooting and Common CSR Issues
+
+Here’s a **Troubleshooting / Common CSR Issues** section you can add directly under the OpenSSL instructions. It’s written to be practical, concise, and reassuring for engineers, using British English and neutral platform language.
+
+***
+
+## Troubleshooting and Common CSR Issues
+
+This section describes common issues encountered when generating Certificate Signing Requests (CSRs) and how to resolve them.
+
+### OpenSSL Command Not Found
+
+**Symptom**
+
+```text
+openssl: command not found
+```
+
+**Cause**  
+OpenSSL is not installed or is not available on your system path.
+
+**Resolution**
+
+*   Confirm OpenSSL is installed by running `openssl version`
+*   If not installed, follow the installation instructions at <https://www.openssl.org/>
+*   On some systems, OpenSSL may be available under a versioned command (for example `openssl3`)
+
+### Errors When Reading the `.cnf` File
+
+**Symptom**
+
+*   Errors such as:
+    *   `unable to load config info`
+    *   `error on line X of config file`
+
+**Cause**
+
+*   The `.cnf` file path is incorrect
+*   The file has been edited incorrectly
+*   Line endings or formatting issues
+
+**Resolution**
+
+*   Confirm the `.cnf` file is in the current directory
+*   Verify the filename exactly matches what is used in the command
+*   Avoid editing the file unless explicitly instructed
+*   If edited, restore a clean copy and reapply only required changes
+
+### CSR Generated but Missing or Incorrect Subject Details
+
+**Symptom**
+
+*   The CSR verification output does not show the expected organisation name or identifiers
+
+**Cause**
+
+*   The `.cnf` file was modified incorrectly
+*   Prompts were overridden unintentionally at the command line
+
+**Resolution**
+
+*   Regenerate the CSR using the unmodified provided `.cnf` file
+*   Verify the CSR using:
+    ```bash
+    openssl req -text -noout -in <<filename>>.csr
+    ```
+*   Confirm the output matches expected organisational details
+
+### Private Key and CSR Do Not Match
+
+**Symptom**
+
+*   TLS handshake failures
+*   Errors indicating an invalid or mismatched key
+
+**Cause**
+
+*   A CSR was submitted that does not correspond to the private key being used
+*   Files were regenerated or mixed between environments
+
+**Resolution**
+
+*   Ensure the `.key` file used in your system is the one generated alongside the submitted `.csr`
+*   Regenerate both the key and CSR together if unsure
+*   Clearly label and store key material to avoid confusion
+
+### Passphrase-Protected Key Causes Authentication Failures
+
+**Symptom**
+
+*   Client cannot present the certificate during TLS handshake
+*   Errors related to loading the private key
+
+**Cause**
+
+*   The system or service is unable to supply the passphrase at runtime
+
+**Resolution**
+
+*   Confirm your runtime environment supports passphrase-protected keys
+*   If not, regenerate the CSR without key encryption
+*   Ensure any passphrase is stored and accessed securely
+
+### Accidental Sharing of the Private Key
+
+**Symptom**
+
+*   Private key has been emailed, uploaded, or committed to source control
+
+**Cause**
+
+*   Misunderstanding of which file should be submitted
+
+**Resolution**
+
+*   Immediately revoke and regenerate the key and CSR
+*   Notify the platform onboarding team
+*   Replace the compromised credentials as soon as possible
+
+### Certificate Issued but Mutual TLS Still Fails
+
+**Symptom**
+
+*   Connection errors despite receiving a client certificate
+
+**Cause**
+
+*   Incorrect trust chain configuration
+*   Missing issuer CA certificate
+*   Client certificate not being presented by the HTTP client
+
+**Resolution**
+
+*   Ensure the issuer CA certificate is trusted by your client
+*   Confirm the client certificate and private key are configured correctly
+*   Refer to [[Authentication – Configuring Mutual TLS]] for verification steps
+
+### When to Seek Support
+
+If issues persist after following the above steps:
+
+*   Confirm onboarding has been completed fully
+*   Double‑check certificate and key usage
+*   Contact the platform onboarding or support team with:
+    *   The CSR (not the private key)
+    *   Error messages or logs
+    *   Platform environment details
