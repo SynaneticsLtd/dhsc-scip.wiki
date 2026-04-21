@@ -65,10 +65,8 @@ The exact configuration will vary depending on the technology stack, but all cli
 - Present the corresponding private key
 - Trust the platform’s server certificate chain
 
-#### Examples
-
-<details>
-<summary>Typescript/Node</summary>
+<details open>
+<summary><b>Typescript/Node</b></summary>
 
 ```typescript
 interface example {
