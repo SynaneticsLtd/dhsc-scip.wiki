@@ -99,7 +99,7 @@ If any credential is believed to be compromised, this should be reported immedia
 ## Next Steps
 
 1.  Generate your Certificate Signing Request
-    See: [[Onboarding – Generating-a-Certificate-Signing-Request]]
+    See: [[Onboarding – Generating a Certificate Signing Request]]
 
 After onboarding is complete:
 
