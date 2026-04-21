@@ -16,7 +16,7 @@
 
 ## Architecture
 - [[Architecture – Overview]]
-- [[Architecture – Platform]]
+- [[Architecture – Core Platform]]
 - [[Architecture – MODS Adapter]]
 
 ## Data & Test Resources
@@ -25,9 +25,9 @@
 
 ## Examples & Patterns
 - [[Examples – Overview]]
-- [[Examples – MODS Adapter - Registering a Patient]]
-- [[Examples – MODS Adapter - Tracing a Patient's NHS Number]]
-- [[Examples – MODS Adapter - Using the platform to retreive an About Me]]
+- [[Examples – MODS Adapter – Registering a Patient]]
+- [[Examples – MODS Adapter – Tracing a Patient's NHS Number]]
+- [[Examples – MODS Adapter – Retrieving an About Me]]
 
 ## Hackdays & Events
 - [[Hackdays – Overview]]
