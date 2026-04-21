@@ -36,6 +36,8 @@ This example follows the sequence below:
 
 Each step is outlined in more detail in the sections that follow.
 
+### Sequence
+
 ```mermaid
 sequenceDiagram
     autonumber
