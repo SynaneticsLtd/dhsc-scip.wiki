@@ -1,4 +1,4 @@
-The Social Care Interoperability Platform uses Mutual TLS (mTLS) to establish trust between client systems and the central platform.
+**The Social Care Interoperability Platform uses Mutual TLS (mTLS) to establish trust between client systems and the central platform.**
 
 Mutual TLS ensures that:
 
@@ -24,3 +24,16 @@ Client certificates are issued by the central platform.
 To request a client certificate, clients must generate and submit a Certificate Signing Request (CSR). The CSR is used by the platform to create and sign a certificate that is trusted by platform services.
 
 The private key associated with the CSR remains with the client and must be kept secure.
+
+### Generating a Certificate Signing Request (CSR)
+
+To standardise certificate requests, the platform provides an OpenSSL configuration file for use when generating CSRs. This ensures required fields, extensions, and key usage settings are applied consistently.
+The process is broadly:
+
+1. Generate a private key
+2. Generate a CSR using the provided OpenSSL configuration file
+3. Submit the CSR to the platform onboarding or support process
+4. Receive a signed client certificate from the platform
+
+> The exact submission mechanism and points of contact are described in [[]]
+
