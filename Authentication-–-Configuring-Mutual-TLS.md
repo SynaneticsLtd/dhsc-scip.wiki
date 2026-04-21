@@ -7,8 +7,6 @@ Mutual TLS ensures that:
 
 This page describes how client certificates are issued and how they are used when making HTTP requests.
 
----
-
 ## What is Mutual TLS?
 
 Mutual TLS is an extension of standard TLS where both parties present X.509 certificates during the TLS handshake.
