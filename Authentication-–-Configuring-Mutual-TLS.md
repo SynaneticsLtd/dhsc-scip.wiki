@@ -35,5 +35,5 @@ The process is broadly:
 3. Submit the CSR to the platform onboarding or support process
 4. Receive a signed client certificate from the platform
 
-> The exact submission mechanism and points of contact are described in [[]]
+> The exact submission mechanism and points of contact are described in [[Onboarding – Access-and-Credentials]]
 
