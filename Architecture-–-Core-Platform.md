@@ -22,7 +22,7 @@ The platform architecture is guided by the following principles:
 
 ## Logical Architecture
 
-![SCIP - C4 Context Diagram](https://github.com/SynaneticsLtd/dhsc-scip/wiki/assets/scip-alpha.png)
+![SCIP - C4 Context Diagram](https://github.com/SynaneticsLtd/dhsc-scip/wiki/assets/scip-context.png)
 
 At a logical level, the platform sits between:
 
@@ -33,6 +33,8 @@ At a logical level, the platform sits between:
 The platform **does not require providers and consumers to know about each other directly**. Instead, it mediates interactions based on registration, configuration, and record location.
 
 ## Core Platform Components
+
+![SCIP - C4 Container Diagram](https://github.com/SynaneticsLtd/dhsc-scip/wiki/assets/scip-container.png)
 
 ### API Gateway
 
