@@ -9,7 +9,9 @@ The event brings together DSCR providers, MODS Adapter engineers, and the SCIP t
 *   **Date:** 26th and 27th May 2026
 *   **Duration:** 1–2 days
 *   **Format:** Technical workshop / hackday
-*   **Location:** TODO
+*   **Location(s):**  
+    26th May: **NHS England, Wellington Place, Leeds LS1 4AP**  
+    27th May: **Synanetics, Equity House, The Bourse, Boar Lane, Leeds LS1 5EQ**
 
 ## Attendees
 
