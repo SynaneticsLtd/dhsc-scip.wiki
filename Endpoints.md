@@ -12,7 +12,7 @@ The environments contain **synthetic** data only.
 
 |Type|Base Endpoint URL|Notes
 |----|-----------------|-----|
-|Token|https://iam.phase2.scip.synanetics.cloud/token|Use in place of PLATFORM_TOKEN_ENDPOINT_URL|
-|Platform FHIR|https://fhir.phase2.scip.synanetics.cloud/fhir/r4|Use in place of PLATFORM_ENDPOINT_URL or PLATFORM_FHIR_ENDPOINT_URL|
-|MODS Adapters|https://mods.dscrs.phase2.scip.synanetics.cloud/ODS_CODE/mods/v1|Where `ODS_CODE` is your `ODS_CODE`. Use in place of MODS_ADAPTER_ENDPOINT_URL|
-|MODS Adapters - FHIR|https://mods.dscrs.phase2.scip.synanetics.cloud/ODS_CODE/fhir/r4|Where `ODS_CODE` is your `ODS_CODE`. Use in place of MODS_ADAPTER_ENDPOINT_URL in examples that use a $transform operation|
+|Token|https://iam.phase2.scip.synanetics.cloud/token|Use in place of `PLATFORM_TOKEN_ENDPOINT_URL`|
+|Platform FHIR|https://fhir.phase2.scip.synanetics.cloud/fhir/r4|Use in place of `PLATFORM_ENDPOINT_URL` or `PLATFORM_FHIR_ENDPOINT_URL`|
+|MODS Adapters|https://mods.dscrs.phase2.scip.synanetics.cloud/ODS_CODE/mods/v1|Where `ODS_CODE` is your `ODS_CODE`. Use in place of `MODS_ADAPTER_ENDPOINT_URL`|
+|MODS Adapters - FHIR|https://mods.dscrs.phase2.scip.synanetics.cloud/ODS_CODE/fhir/r4|Where `ODS_CODE` is your `ODS_CODE`. Use in place of `MODS_ADAPTER_ENDPOINT_URL` in examples that use a $transform operation|
