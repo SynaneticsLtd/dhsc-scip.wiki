@@ -75,7 +75,394 @@ The token is used for application‑level authorisation when calling the MODS Ad
 
 *   [[Authentication – Getting a JSON Web Token]]
 
-*(Insert token request code example here)*
+#### Code Examples
+
+<details>
+<summary><b>Typescript/Node</b></summary>
+
+```typescript
+// Example - get a token
+// Using node fetch (node.js v21 or higher) with undici Agent and jsonwebtoken: npm install undici jsonwebtoken
+
+import { Agent } from 'undici';
+import jwt from 'jsonwebtoken';
+import { randomUUID } from 'node:crypto';
+
+interface TokenPayload {
+  iss: string;
+  scope: string;
+  aud: string;
+  sub: string;
+  ods: string;
+  rsn: string;
+  azp?: string;
+  usr: {
+    rol: string;
+    giv: string;
+    fam: string;
+    org: string;
+    ids: [
+      {
+        sys: string;
+        idc: string;
+      },
+    ];
+  };
+}
+
+type TokenAssertion = TokenPayload & {
+  exp: number;
+  iat: number;
+  jti: string;
+};
+
+const CLIENT_ID = 'CLIENT_ID';
+const CLIENT_SECRET = 'CLIENT_SECRET';
+const JWT_SIGNING_KEY_PEM = 'JWT_SIGNING_KEY_PEM';
+
+const now = Math.floor(Date.now() / 1000);
+
+const tokenAssertion: TokenAssertion = {
+    iss: CLIENT_ID,
+    scope: 'fhir.*',
+    aud: 'IAM', // constant
+    sub: 'yhcr-sos', // constant
+    ods: 'ODS_CODE',
+    rsn: '1.1', // a valid reason for access code
+    usr: {
+        rol: '1',
+        fam: 'USER_FAMILY_NAME',
+        giv: 'USER_GIVEN_NAME',
+        org: 'ODS_CODE',
+        ids: [
+            {
+                sys: 'LCL:ODS_CODE',
+                idc: 'USER_ID' // can be email address
+            }
+        ]
+    },
+    exp: now + 300,
+    iat: now,
+    jti: randomUUID()
+};
+
+const signedAssertion = jwt.sign(tokenAssertion, JWT_SIGNING_KEY_PEM, {
+    algorithm: 'RS256'
+});
+
+const basicCredentials = `Basic ${Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString('base64')}`;
+const tokenRequestBody = new URLSearchParams({
+    grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+    assertion: signedAssertion
+});
+
+const getTokenResponse = await fetch('https://PLATFORM_TOKEN_ENDPOINT_URL', {
+    method: 'POST',
+    headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/x-www-form-urlencoded',
+        Authorization: basicCredentials
+    },
+    body: tokenRequestBody.toString(),
+    dispatcher: new Agent({
+        connect: {
+            ca: 'ISSUER_CA_PEM',
+            cert: 'CLIENT_CERT_PEM',
+            key: 'CLIENT_KEY_PEM',
+            passphrase: 'CLIENT_KEY_PASSPHRASE',
+            rejectUnauthorized: true
+        }
+    })
+} as RequestInit);
+
+if (getTokenResponse.ok) {
+    const tokenResponse = await getTokenResponse.json();
+    return tokenResponse;
+}
+
+```
+</details>
+
+<details>
+<summary><b>C# (.NET)</b></summary>
+
+```csharp
+// Using .NET with System.IdentityModel.Tokens.Jwt and mTLS client certificate auth.
+
+using System.IdentityModel.Tokens.Jwt;
+using System.Net.Http.Headers;
+using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using Microsoft.IdentityModel.Tokens;
+
+var now = DateTimeOffset.UtcNow;
+var jti = Guid.NewGuid().ToString();
+
+using var rsa = RSA.Create();
+rsa.ImportFromPem("""
+JWT_SIGNING_KEY_PEM
+""");
+
+var credentials = new SigningCredentials(new RsaSecurityKey(rsa), SecurityAlgorithms.RsaSha256);
+
+var claims = new List<Claim>
+{
+    new("scope", "fhir.*"),
+    new("aud", "IAM"),
+    new("sub", "yhcr-sos"),
+    new("ods", "ODS_CODE"),
+    new("rsn", "1.1"),
+    new("usr", "{\"rol\":\"1\",\"fam\":\"USER_FAMILY_NAME\",\"giv\":\"USER_GIVEN_NAME\",\"org\":\"ODS_CODE\",\"ids\":[{\"sys\":\"LCL:ODS_CODE\",\"idc\":\"USER_ID\"}]}")
+};
+
+var jwt = new JwtSecurityToken(
+    issuer: "CLIENT_ID",
+    claims: claims,
+    notBefore: now.UtcDateTime,
+    expires: now.AddMinutes(5).UtcDateTime,
+    signingCredentials: credentials
+);
+
+jwt.Payload["iat"] = now.ToUnixTimeSeconds();
+jwt.Payload["jti"] = jti;
+
+var signedAssertion = new JwtSecurityTokenHandler().WriteToken(jwt);
+
+var caCertificate = X509Certificate2.CreateFromPem("ISSUER_CA_PEM");
+var clientCertificate = X509Certificate2.CreateFromEncryptedPem(
+    "CLIENT_CERT_PEM",
+    "CLIENT_KEY_PEM",
+    "CLIENT_KEY_PASSPHRASE"
+);
+
+var handler = new HttpClientHandler();
+handler.ClientCertificates.Add(clientCertificate);
+handler.ServerCertificateCustomValidationCallback = (_, serverCert, _, _) =>
+{
+    if (serverCert is null) return false;
+
+    using var chain = new X509Chain();
+    chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+    chain.ChainPolicy.TrustMode = X509ChainTrustMode.CustomRootTrust;
+    chain.ChainPolicy.CustomTrustStore.Add(caCertificate);
+    return chain.Build(serverCert);
+};
+
+using var httpClient = new HttpClient(handler);
+var basicCredentials = Convert.ToBase64String(
+    System.Text.Encoding.UTF8.GetBytes("CLIENT_ID:CLIENT_SECRET")
+);
+
+using var request = new HttpRequestMessage(HttpMethod.Post, "https://PLATFORM_TOKEN_ENDPOINT_URL");
+request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+request.Headers.Authorization = new AuthenticationHeaderValue("Basic", basicCredentials);
+request.Content = new FormUrlEncodedContent(new Dictionary<string, string>
+{
+    ["grant_type"] = "urn:ietf:params:oauth:grant-type:jwt-bearer",
+    ["assertion"] = signedAssertion
+});
+
+using var response = await httpClient.SendAsync(request);
+response.EnsureSuccessStatusCode();
+var tokenResponse = await response.Content.ReadAsStringAsync();
+```
+</details>
+
+<details>
+<summary><b>Python</b></summary>
+
+```python
+# Using Python with httpx and PyJWT: pip install httpx pyjwt cryptography
+
+import base64
+import time
+import uuid
+import ssl
+import jwt
+import httpx
+
+now = int(time.time())
+
+token_assertion = {
+    "iss": "CLIENT_ID",
+    "scope": "fhir.*",
+    "aud": "IAM",
+    "sub": "yhcr-sos",
+    "ods": "ODS_CODE",
+    "rsn": "1.1",
+    "usr": {
+        "rol": "1",
+        "fam": "USER_FAMILY_NAME",
+        "giv": "USER_GIVEN_NAME",
+        "org": "ODS_CODE",
+        "ids": [{"sys": "LCL:ODS_CODE", "idc": "USER_ID"}],
+    },
+    "iat": now,
+    "exp": now + 300,
+    "jti": str(uuid.uuid4()),
+}
+
+signed_assertion = jwt.encode(
+    token_assertion,
+    "JWT_SIGNING_KEY_PEM",
+    algorithm="RS256",
+)
+
+basic_credentials = base64.b64encode(
+    b"CLIENT_ID:CLIENT_SECRET"
+).decode("utf-8")
+
+ssl_context = ssl.create_default_context(cadata="ISSUER_CA_PEM")
+ssl_context.load_cert_chain(
+    certfile="CLIENT_CERT_PEM_PATH",
+    keyfile="CLIENT_KEY_PEM_PATH",
+    password="CLIENT_KEY_PASSPHRASE",
+)
+
+with httpx.Client(verify=ssl_context) as client:
+    response = client.post(
+        "https://PLATFORM_TOKEN_ENDPOINT_URL",
+        headers={
+            "Accept": "application/json",
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Authorization": f"Basic {basic_credentials}",
+        },
+        data={
+            "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+            "assertion": signed_assertion,
+        },
+    )
+    response.raise_for_status()
+    token_response = response.json()
+```
+
+</details>
+
+<details>
+<summary><b>Go</b></summary>
+
+```go
+// Using Go with github.com/golang-jwt/jwt/v5.
+
+package main
+
+import (
+    "crypto/rsa"
+    "crypto/tls"
+    "crypto/x509"
+    "encoding/base64"
+    "encoding/json"
+    "encoding/pem"
+    "fmt"
+    "net/http"
+    "net/url"
+    "os"
+    "strings"
+    "time"
+
+    "github.com/golang-jwt/jwt/v5"
+)
+
+func main() {
+    now := time.Now().UTC()
+
+    claims := jwt.MapClaims{
+        "iss":   "CLIENT_ID",
+        "scope": "fhir.*",
+        "aud":   "IAM",
+        "sub":   "yhcr-sos",
+        "ods":   "ODS_CODE",
+        "rsn":   "1.1",
+        "usr": map[string]any{
+            "rol": "1",
+            "fam": "USER_FAMILY_NAME",
+            "giv": "USER_GIVEN_NAME",
+            "org": "ODS_CODE",
+            "ids": []map[string]string{{
+                "sys": "LCL:ODS_CODE",
+                "idc": "USER_ID",
+            }},
+        },
+        "iat": now.Unix(),
+        "exp": now.Add(5 * time.Minute).Unix(),
+        "jti": "UNIQUE_REQUEST_ID",
+    }
+
+    token := jwt.NewWithClaims(jwt.SigningMethodRS256, claims)
+
+    signingKeyPEM := []byte("JWT_SIGNING_KEY_PEM")
+    block, _ := pem.Decode(signingKeyPEM)
+    if block == nil {
+        panic("failed to parse signing key PEM")
+    }
+
+    privateKey, err := x509.ParsePKCS8PrivateKey(block.Bytes)
+    if err != nil {
+        panic(err)
+    }
+
+    rsaPrivateKey, ok := privateKey.(*rsa.PrivateKey)
+    if !ok {
+        panic("signing key is not RSA")
+    }
+
+    signedAssertion, err := token.SignedString(rsaPrivateKey)
+    if err != nil {
+        panic(err)
+    }
+
+    cert, err := tls.LoadX509KeyPair("CLIENT_CERT_PEM_PATH", "CLIENT_KEY_PEM_PATH")
+    if err != nil {
+        panic(err)
+    }
+
+    rootCAs := x509.NewCertPool()
+    if ok := rootCAs.AppendCertsFromPEM([]byte("ISSUER_CA_PEM")); !ok {
+        panic("failed to parse issuer CA")
+    }
+
+    httpClient := &http.Client{
+        Transport: &http.Transport{
+            TLSClientConfig: &tls.Config{
+                Certificates: []tls.Certificate{cert},
+                RootCAs:      rootCAs,
+                MinVersion:   tls.VersionTLS12,
+            },
+        },
+    }
+
+    form := url.Values{}
+    form.Set("grant_type", "urn:ietf:params:oauth:grant-type:jwt-bearer")
+    form.Set("assertion", signedAssertion)
+
+    req, err := http.NewRequest(http.MethodPost, "https://PLATFORM_TOKEN_ENDPOINT_URL", strings.NewReader(form.Encode()))
+    if err != nil {
+        panic(err)
+    }
+
+    req.Header.Set("Accept", "application/json")
+    req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+
+    basicCredentials := base64.StdEncoding.EncodeToString([]byte("CLIENT_ID:CLIENT_SECRET"))
+    req.Header.Set("Authorization", "Basic "+basicCredentials)
+
+    resp, err := httpClient.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer resp.Body.Close()
+
+    var tokenResponse map[string]any
+    if err := json.NewDecoder(resp.Body).Decode(&tokenResponse); err != nil {
+        panic(err)
+    }
+
+    fmt.Println(tokenResponse)
+}
+```
+
+</details>
 
 ### Step 3: Execute the MODS Adapter Registration Request
 
