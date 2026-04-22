@@ -1,9 +1,3 @@
-## FAQs
-- [[FAQ – Access and Credentials]]
-- [[FAQ – Authentication and Tokens]]
-- [[FAQ – Connectivity and Certificates]]
-- [[FAQ – Hackdays]]
-
 ## Getting Started
 - [[Getting Started]]
 - [[Endpoints]]
