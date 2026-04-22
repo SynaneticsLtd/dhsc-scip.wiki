@@ -4,6 +4,8 @@ This page provides an illustrative example of how a consuming application might 
 
 The example demonstrates the end‑to‑end flow from authentication through to application‑level handling of the trace result. It focuses on *how the capability may be exercised*, rather than prescribing a specific implementation, technology stack, or user interface.
 
+📢 **All Person related information, including NHS Numbers, Demographics etc. in this document are SYNTHETIC**
+
 ## Related Documentation and Resources
 
 The following documentation and resources are relevant to this example:
@@ -31,6 +33,28 @@ This example follows the sequence below:
 3.  Execute a MODS Adapter patient trace request
 4.  Process the trace result within the application
 
+### Sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client as Consuming Application
+    participant IAM as SCIP Token Endpoint (IAM)
+    participant MODS as MODS Adapter Trace API
+
+    Note over Client,IAM: Step 1 - Obtain access token over mTLS
+    Client->>IAM: POST token request (mTLS + client credentials + signed assertion)
+    IAM-->>Client: 200 OK + access_token (JWT)
+
+    Note over Client,MODS: Step 2 - Submit patient trace request over mTLS
+    Client->>MODS: POST patient trace request (mTLS + Authorization: Bearer access_token + demographics)
+    MODS-->>Client: 200 OK + trace result (resolved NHS number or no/ambiguous match)
+
+    Note over Client: Step 3 - Process and return result
+    Client->>Client: Validate and handle trace outcome
+    Client-->>Client: Return final result to caller/UI
+```
+
 ## Step‑by‑Step Example
 
 ### Step 1: Confirm Onboarding and Connectivity
@@ -48,8 +72,6 @@ Without successful onboarding and mTLS, requests will fail before reaching appli
 
 *   [[Getting Started]]
 *   [[Authentication – Configuring Mutual TLS]]
-
-***
 
 ### Step 2: Obtain an Access Token
 
@@ -458,7 +480,7 @@ func main() {
 
 ### Step 3: Execute the MODS Adapter Patient Trace Request
 
-With a valid access token, the application can invoke the **MODS Adapter patient trace endpoint**.
+With a valid access token, the application can invoke the **MODS Adapter subject of care trace endpoint**.
 
 This request typically:
 
@@ -469,10 +491,239 @@ This request typically:
 The adapter processes the request and returns the trace result, which may include:
 
 *   A resolved NHS Number
-*   Partial matches
 *   No match or ambiguous results, depending on the scenario
 
-*(Insert MODS Adapter trace request example here)*
+#### Code Examples
+
+<details>
+<summary><b>Typescript/Node</b></summary>
+
+```typescript
+
+import { Agent } from 'undici';
+
+const url = `https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/trace`;
+
+const traceRequestBody = {
+    name: {
+        given: "AMBERLEY",
+        family: "JINEN"
+    },
+    sex: {
+        code: "2",
+        display: "Female"
+    },
+    dateOfBirth: "1944-06-28",
+    postCode: "KT17 4HY"
+};
+
+const postTraceResponse = await fetch(url, {
+    method: 'POST',
+    headers: {
+        Authorization: 'Bearer ACCESS_TOKEN', // token from previous step
+        Accept: 'application/json',
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(traceRequestBody),
+    dispatcher: new Agent({
+        connect: {
+            ca: 'ISSUER_CA_PEM',
+            cert: 'CLIENT_CERT_PEM',
+            key: 'CLIENT_KEY_PEM',
+            passphrase: 'CLIENT_KEY_PASSPHRASE',
+            rejectUnauthorized: true
+        }
+    })
+} as RequestInit);
+
+if (!postTraceResponse.ok) {
+    throw new Error(`Request to ${url} returned an error`);
+}
+
+const traceResponse = await postTraceResponse.json();
+
+```
+
+</details>
+
+<details>
+<summary><b>C# (.NET)</b></summary>
+
+```csharp
+using System.Net.Http.Headers;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Text.Json;
+
+var url = "https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/trace";
+
+var traceRequestBody = new
+{
+    name = new { given = "AMBERLEY", family = "JINEN" },
+    sex = new { code = "2", display = "Female" },
+    dateOfBirth = "1944-06-28",
+    postCode = "KT17 4HY"
+};
+
+var caCertificate = X509Certificate2.CreateFromPem("ISSUER_CA_PEM");
+var clientCertificate = X509Certificate2.CreateFromEncryptedPem(
+    "CLIENT_CERT_PEM",
+    "CLIENT_KEY_PEM",
+    "CLIENT_KEY_PASSPHRASE"
+);
+
+var handler = new HttpClientHandler();
+handler.ClientCertificates.Add(clientCertificate);
+handler.ServerCertificateCustomValidationCallback = (_, serverCert, _, _) =>
+{
+    if (serverCert is null) return false;
+
+    using var chain = new X509Chain();
+    chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+    chain.ChainPolicy.TrustMode = X509ChainTrustMode.CustomRootTrust;
+    chain.ChainPolicy.CustomTrustStore.Add(caCertificate);
+    return chain.Build(serverCert);
+};
+
+using var httpClient = new HttpClient(handler);
+using var request = new HttpRequestMessage(HttpMethod.Post, url);
+request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "ACCESS_TOKEN");
+request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+request.Content = new StringContent(
+    JsonSerializer.Serialize(traceRequestBody),
+    Encoding.UTF8,
+    "application/json"
+);
+
+using var response = await httpClient.SendAsync(request);
+response.EnsureSuccessStatusCode();
+var traceResponse = await response.Content.ReadAsStringAsync();
+```
+
+</details>
+
+<details>
+<summary><b>Python</b></summary>
+
+```python
+import ssl
+import httpx
+
+url = "https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/trace"
+
+trace_request_body = {
+    "name": {"given": "AMBERLEY", "family": "JINEN"},
+    "sex": {"code": "2", "display": "Female"},
+    "dateOfBirth": "1944-06-28",
+    "postCode": "KT17 4HY",
+}
+
+ssl_context = ssl.create_default_context(cadata="ISSUER_CA_PEM")
+ssl_context.load_cert_chain(
+    certfile="CLIENT_CERT_PEM_PATH",
+    keyfile="CLIENT_KEY_PEM_PATH",
+    password="CLIENT_KEY_PASSPHRASE",
+)
+
+with httpx.Client(verify=ssl_context) as client:
+    response = client.post(
+        url,
+        headers={
+            "Authorization": "Bearer ACCESS_TOKEN",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+        json=trace_request_body,
+    )
+    response.raise_for_status()
+    trace_response = response.json()
+```
+
+</details>
+
+<details>
+<summary><b>Go</b></summary>
+
+```go
+package main
+
+import (
+    "bytes"
+    "crypto/tls"
+    "crypto/x509"
+    "encoding/json"
+    "fmt"
+    "net/http"
+)
+
+func main() {
+    url := "https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/trace"
+
+    traceRequestBody := map[string]any{
+        "name": map[string]string{
+            "given":  "AMBERLEY",
+            "family": "JINEN",
+        },
+        "sex": map[string]string{
+            "code":    "2",
+            "display": "Female",
+        },
+        "dateOfBirth": "1944-06-28",
+        "postCode":    "KT17 4HY",
+    }
+
+    payload, err := json.Marshal(traceRequestBody)
+    if err != nil {
+        panic(err)
+    }
+
+    caPool := x509.NewCertPool()
+    if ok := caPool.AppendCertsFromPEM([]byte("ISSUER_CA_PEM")); !ok {
+        panic("failed to parse issuer CA")
+    }
+
+    cert, err := tls.LoadX509KeyPair("CLIENT_CERT_PEM_PATH", "CLIENT_KEY_PEM_PATH")
+    if err != nil {
+        panic(err)
+    }
+
+    client := &http.Client{
+        Transport: &http.Transport{
+            TLSClientConfig: &tls.Config{
+                Certificates: []tls.Certificate{cert},
+                RootCAs:      caPool,
+                MinVersion:   tls.VersionTLS12,
+            },
+        },
+    }
+
+    req, err := http.NewRequest(http.MethodPost, url, bytes.NewReader(payload))
+    if err != nil {
+        panic(err)
+    }
+
+    req.Header.Set("Authorization", "Bearer ACCESS_TOKEN")
+    req.Header.Set("Accept", "application/json")
+    req.Header.Set("Content-Type", "application/json")
+
+    resp, err := client.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer resp.Body.Close()
+
+    if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+        panic(fmt.Sprintf("request failed: %s", resp.Status))
+    }
+
+    var traceResponse map[string]any
+    if err := json.NewDecoder(resp.Body).Decode(&traceResponse); err != nil {
+        panic(err)
+    }
+}
+```
+
+</details>
 
 ### Step 4: Process the Result in the Application
 
@@ -486,6 +737,54 @@ Examples include:
 *   Recording audit information where required
 
 The exact behaviour will depend on the application’s purpose and user context.
+
+#### Example Responses
+
+<details>
+<summary><b>Success (MODS)</b></summary>
+
+```json
+{
+    "name": {
+        "given": "AMBERLEY",
+        "family": "JINEN"
+    },
+    "sex": {
+        "system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-sex",
+        "code": "2",
+        "display": "Female"
+    },
+    "nhsNumber": {
+        "value": "9449304920",
+        "statusIndicator": {
+            "code": "01",
+            "display": "Number present and verified"
+        }
+    },
+    "dateOfBirth": "1944-06-28",
+    "homeAddress": {
+        "addressEntry1": "101 COLLEGE ROAD",
+        "addressEntry2": "EPSOM",
+        "addressEntry3": "SURREY",
+        "postCode": "KT17 4HY"
+    }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Failure - NHS Spine Error (MODS)</b></summary>
+
+```json
+{
+    "name": "Error",
+    "message": "Patient 9449310424 trace operation failed. Personal Demographics Service (Spine) returned the following response: undefined - Patient has a permanently failed PDS trace status - not tracing - Previous failure details: NHS Number Superseded  error type: permanent",
+    "code": "INTERNAL_SERVER_ERROR"
+}
+```
+
+</details>
 
 ## Troubleshooting
 
@@ -508,8 +807,6 @@ Checks to perform:
 
 *   [[Authentication – Configuring Mutual TLS]]
 
-***
-
 ### Token Errors
 
 Common symptoms:
@@ -527,8 +824,6 @@ Checks to perform:
 📖 See:
 
 *   [[Authentication – Getting a JSON Web Token]]
-
-***
 
 ### Platform or Adapter Error Responses
 
