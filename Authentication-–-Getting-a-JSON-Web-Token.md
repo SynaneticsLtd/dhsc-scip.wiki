@@ -179,7 +179,7 @@ const tokenRequestBody = new URLSearchParams({
     assertion: signedAssertion
 });
 
-const getTokenResponse = await fetch('https://PLATFORM_ENDPOINT_URL', {
+const getTokenResponse = await fetch('https://PLATFORM_TOKEN_ENDPOINT_URL', {
     method: 'POST',
     headers: {
         Accept: 'application/json',
@@ -277,7 +277,7 @@ var basicCredentials = Convert.ToBase64String(
     System.Text.Encoding.UTF8.GetBytes("CLIENT_ID:CLIENT_SECRET")
 );
 
-using var request = new HttpRequestMessage(HttpMethod.Post, "https://PLATFORM_ENDPOINT_URL");
+using var request = new HttpRequestMessage(HttpMethod.Post, "https://PLATFORM_TOKEN_ENDPOINT_URL");
 request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 request.Headers.Authorization = new AuthenticationHeaderValue("Basic", basicCredentials);
 request.Content = new FormUrlEncodedContent(new Dictionary<string, string>
@@ -345,7 +345,7 @@ ssl_context.load_cert_chain(
 
 with httpx.Client(verify=ssl_context) as client:
     response = client.post(
-        "https://PLATFORM_ENDPOINT_URL",
+        "https://PLATFORM_TOKEN_ENDPOINT_URL",
         headers={
             "Accept": "application/json",
             "Content-Type": "application/x-www-form-urlencoded",
@@ -459,7 +459,7 @@ func main() {
     form.Set("grant_type", "urn:ietf:params:oauth:grant-type:jwt-bearer")
     form.Set("assertion", signedAssertion)
 
-    req, err := http.NewRequest(http.MethodPost, "https://PLATFORM_ENDPOINT_URL", strings.NewReader(form.Encode()))
+    req, err := http.NewRequest(http.MethodPost, "https://PLATFORM_TOKEN_ENDPOINT_URL", strings.NewReader(form.Encode()))
     if err != nil {
         panic(err)
     }

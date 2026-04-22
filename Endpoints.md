@@ -1,1 +1,17 @@
-##Overview
+## Overview
+
+This page lists the Social Care Interoperability Platform Base Endpoint URLs that are referred to within this Wiki's examples, guides and hackday documentation. 
+
+> All endpoints are non-production and for test/development purposes only
+
+⚠️**Important:**  
+The environments contain **synthetic** data only.  
+**DO NOT** use these endpoints with live/production data.
+
+## Endpoints
+
+|Type|Base Endpoint URL|Notes
+|----|-----------------|-----|
+|Token|https://iam.phase2.scip.synanetics.cloud/token|Use in place of PLATFORM_TOKEN_ENDPOINT_URL|
+|Platform FHIR|https://fhir.phase2.scip.synanetics.cloud/fhir/r4|Use in place of PLATFORM_ENDPOINT_URL or PLATFORM_FHIR_ENDPOINT_URL|
+|MODS Adapters|https://mods.dscrs.phase2.scip.synanetics.cloud|MODS Adapters are accessible by appending the following path: https://mods.dscrs.phase2.scip.synanetics.cloud/ODS_CODE where `ODS_CODE` is your `ODS_CODE`. MODS data is available at /ODS_CODE/mods/v1. Use in place of MODS_ADAPTER_ENDPOINT_URL|
