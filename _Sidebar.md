@@ -11,6 +11,7 @@
 
 ## Architecture
 - [[Architecture – Core Platform]]
+- [[Architecture – MODS Adapter – CRUD]]
 - [[Architecture – MODS Adapter – Data Transformation]]
 
 ## Data & Test Resources
