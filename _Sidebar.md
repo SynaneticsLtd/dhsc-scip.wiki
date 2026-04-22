@@ -16,9 +16,7 @@
 - [[Authentication – Getting a JSON Web Token]]
 
 ## Architecture
-- [[Architecture – Overview]]
 - [[Architecture – Core Platform]]
-- [[Architecture – Data Flows]]
 
 ## Data & Test Resources
 - [[Data – Test Data Overview]]
