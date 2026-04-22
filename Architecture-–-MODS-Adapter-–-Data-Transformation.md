@@ -7,6 +7,10 @@ All interactions between MODS‑based systems and SCIP occur through **explicit 
 
 This approach is implemented using a **shared, centrally managed catalogue** of FHIR `ConceptMap` and `StructureMap` resources. These artefacts are published as canonical FHIR resources and executed using standard FHIR operations. As a result, transformation logic is **externalised, inspectable, reusable, and consistent across the platform**. 
 
+### In a nutshell...
+
+![MODS Adapter Infographic](./assets/mods-adapter-infographic.png)
+
 ## Architectural Intent
 
 The transformation architecture is designed to ensure that:
