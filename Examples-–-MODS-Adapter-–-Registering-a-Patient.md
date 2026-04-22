@@ -41,6 +41,51 @@ This example follows the sequence below:
 4.  Process the registration result in the application (with example responses)
 5.  Retrieve and interpret registration statuses
 
+### Sequence - Registering a Subject of Care
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Calling Client/Application
+    participant IAM as SCIP Token Endpoint (IAM)
+    participant MODS as MODS Adapter Registration API
+
+    Note over U,IAM: 1) Obtain access token (mTLS)
+    U->>IAM: POST token request (mTLS + client credentials + signed assertion)
+    IAM-->>U: 200 OK + access_token (JWT)
+
+    Note over U,MODS: 2) Submit registration request (mTLS)
+    alt Canonical endpoint
+        U->>MODS: POST /care-actors/subjects-of-care/{subjectOfCareId}/registration\nAuthorization: Bearer access_token
+    else Alias endpoint
+        U->>MODS: POST /care-actors/subjects-of-care/register\n(subjectOfCareId in body)\nAuthorization: Bearer access_token
+    end
+
+    MODS-->>U: 202 Accepted + registration object\nLocation: /care-actors/subjects-of-care/{subjectOfCareId}/registration
+    Note over U: Store Location for status checks
+```
+
+### Sequence - Getting a Subject of Care registration status
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Calling Client/Application
+    participant IAM as SCIP Token Endpoint (IAM)
+    participant MODS as MODS Adapter Registration API
+
+    Note over U,IAM: 1) Obtain access token (mTLS)
+    U->>IAM: POST token request (mTLS + client credentials + signed assertion)
+    IAM-->>U: 200 OK + access_token (JWT)
+
+    Note over U,MODS: 2) Retrieve registration status (mTLS)
+    U->>MODS: GET {Location from registration response}\nAuthorization: Bearer access_token
+    MODS-->>U: 200 OK + registration status object\n(status: accepted|processing|success|fail|error)
+
+    Note over U: 3) Interpret status and return result to caller/UI
+    U-->>U: Return current registration result
+```
+
 ## Step‑by‑Step Example
 
 ### Step 1: Confirm Onboarding and Connectivity
@@ -466,47 +511,449 @@ func main() {
 
 ### Step 3: Execute the MODS Adapter Registration Request
 
-With a valid access token, the application can invoke the **MODS Adapter registration endpoint** to register a Subject of Care.
+With a valid access token, the application can invoke the **MODS Adapter registration endpoint** to submit a registration request for a Subject of Care.
 
 This request typically:
 
 *   Uses Mutual TLS at the transport layer
 *   Supplies the access token in the `Authorization` header
+*   Uses a singular Subject of Care registration endpoint
 *   Includes the Subject of Care demographic details required for registration
 
-The adapter processes the request and associates the Subject of Care with the organisation in the platform’s linkage model.
+The adapter accepts the request for asynchronous processing and returns `202 Accepted` with a registration object payload.
 
-*(Insert MODS Adapter registration request example here)*
+💡**Note:**  
+The `POST` response indicates that the registration request has been accepted. Callers may use the singular registration read endpoint in Step 5 to check current status.
+
+#### Code Examples
+
+The primary (canonical) endpoint for registering a Subject of Care is: `POST /care-actors/subjects-of-care/{subjectOfCareId}/registration`. In this form, the `subjectOfCareId` is supplied as a path parameter.
+
+An alternative alias endpoint is also available: (`POST /care-actors/subjects-of-care/register`). When using the alias endpoint, the only API‑facing difference is that `subjectOfCareId` is provided in the request body rather than in the URL. All other request and response semantics are identical.
+
+Both endpoints return the same response payloads and can be used interchangeably depending on what best fits the calling application’s design.
+
+<details>
+<summary><b>Typescript/Node - Canonical</b></summary>
+
+```typescript
+import { Agent } from 'undici';
+
+const subjectOfCareId = '6df5b694-b871-427c-86f8-b09ba54f9770'; // see https://bit.ly/mods-api -> Schemas -> Id
+const url = `https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/${subjectOfCareId}/registration`;
+
+const registerRequestBody = {
+    nhsNumber: {
+        value: '9658218873',
+            statusIndicator: {
+            code: '01',
+            display: 'Number present and verified'
+        }
+    },
+    name: {
+        given: 'AMBERLEY',
+        family: 'JINEN'
+    },
+    sex: {
+        code: '2',
+        display: 'Female'
+    },
+    dateOfBirth: '1944-06-28',
+    homeAddress: {
+        addressEntry1: '101 COLLEGE ROAD',
+        addressEntry2: 'EPSOM',
+        addressEntry3: 'SURREY',
+        postCode: 'KT17 4HY',
+        country: {
+            code: 'GB',
+            display: 'United Kingdom of Great Britain and Northern Ireland'
+        }
+    }
+};
+
+const postRegisterResponse = await fetch(url, {
+    method: 'POST',
+    headers: {
+        Authorization: 'Bearer ACCESS_TOKEN', // token from previous step
+        Accept: 'application/json',
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(registerRequestBody),
+    dispatcher: new Agent({
+        connect: {
+            ca: 'ISSUER_CA_PEM',
+            cert: 'CLIENT_CERT_PEM',
+            key: 'CLIENT_KEY_PEM',
+            passphrase: 'CLIENT_KEY_PASSPHRASE',
+            rejectUnauthorized: true
+        }
+    })
+} as RequestInit);
+
+if (postRegisterResponse.status !== 202) {
+    throw new Error(`Request to ${url} returned HTTP ${postRegisterResponse.status}`);
+}
+
+const acceptedRegistration = await postRegisterResponse.json();
+const registrationStatusLocation = postRegisterResponse.headers.get('Location');
+
+if (!registrationStatusLocation) {
+    throw new Error('Registration accepted but no Location header was returned');
+}
+
+```
+</details>
+
+<details>
+<summary><b>C# (.NET)</b></summary>
+
+```csharp
+using System.Net.Http.Headers;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Text.Json;
+
+var subjectOfCareId = "6df5b694-b871-427c-86f8-b09ba54f9770";
+var url = $"https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/{subjectOfCareId}/registration";
+
+var registerRequestBody = new
+{
+    nhsNumber = new
+    {
+        value = "9658218873",
+        statusIndicator = new { code = "01", display = "Number present and verified" }
+    },
+    name = new { given = "AMBERLEY", family = "JINEN" },
+    sex = new { code = "2", display = "Female" },
+    dateOfBirth = "1944-06-28",
+    homeAddress = new
+    {
+        addressEntry1 = "101 COLLEGE ROAD",
+        addressEntry2 = "EPSOM",
+        addressEntry3 = "SURREY",
+        postCode = "KT17 4HY",
+        country = new { code = "GB", display = "United Kingdom of Great Britain and Northern Ireland" }
+    }
+};
+
+var caCertificate = X509Certificate2.CreateFromPem("ISSUER_CA_PEM");
+var clientCertificate = X509Certificate2.CreateFromEncryptedPem(
+    "CLIENT_CERT_PEM",
+    "CLIENT_KEY_PEM",
+    "CLIENT_KEY_PASSPHRASE"
+);
+
+var handler = new HttpClientHandler();
+handler.ClientCertificates.Add(clientCertificate);
+handler.ServerCertificateCustomValidationCallback = (_, serverCert, _, _) =>
+{
+    if (serverCert is null) return false;
+
+    using var chain = new X509Chain();
+    chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+    chain.ChainPolicy.TrustMode = X509ChainTrustMode.CustomRootTrust;
+    chain.ChainPolicy.CustomTrustStore.Add(caCertificate);
+    return chain.Build(serverCert);
+};
+
+using var httpClient = new HttpClient(handler);
+using var request = new HttpRequestMessage(HttpMethod.Post, url);
+request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "ACCESS_TOKEN");
+request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+request.Content = new StringContent(JsonSerializer.Serialize(registerRequestBody), Encoding.UTF8, "application/json");
+
+using var postRegisterResponse = await httpClient.SendAsync(request);
+if ((int)postRegisterResponse.StatusCode != 202)
+{
+    throw new Exception($"Request to {url} returned HTTP {(int)postRegisterResponse.StatusCode}");
+}
+
+var acceptedRegistration = await postRegisterResponse.Content.ReadAsStringAsync();
+var registrationStatusLocation = postRegisterResponse.Headers.Location?.ToString();
+
+if (string.IsNullOrWhiteSpace(registrationStatusLocation))
+{
+    throw new Exception("Registration accepted but no Location header was returned");
+}
+```
+
+</details>
+
+<details>
+<summary><b>Python</b></summary>
+
+```python
+import ssl
+import httpx
+
+subject_of_care_id = "6df5b694-b871-427c-86f8-b09ba54f9770"
+url = f"https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/{subject_of_care_id}/registration"
+
+register_request_body = {
+    "nhsNumber": {
+        "value": "9658218873",
+        "statusIndicator": {"code": "01", "display": "Number present and verified"},
+    },
+    "name": {"given": "AMBERLEY", "family": "JINEN"},
+    "sex": {"code": "2", "display": "Female"},
+    "dateOfBirth": "1944-06-28",
+    "homeAddress": {
+        "addressEntry1": "101 COLLEGE ROAD",
+        "addressEntry2": "EPSOM",
+        "addressEntry3": "SURREY",
+        "postCode": "KT17 4HY",
+        "country": {"code": "GB", "display": "United Kingdom of Great Britain and Northern Ireland"},
+    },
+}
+
+ssl_context = ssl.create_default_context(cadata="ISSUER_CA_PEM")
+ssl_context.load_cert_chain(
+    certfile="CLIENT_CERT_PEM_PATH",
+    keyfile="CLIENT_KEY_PEM_PATH",
+    password="CLIENT_KEY_PASSPHRASE",
+)
+
+with httpx.Client(verify=ssl_context) as client:
+    post_register_response = client.post(
+        url,
+        headers={
+            "Authorization": "Bearer ACCESS_TOKEN",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+        json=register_request_body,
+    )
+
+    if post_register_response.status_code != 202:
+        raise RuntimeError(f"Request to {url} returned HTTP {post_register_response.status_code}")
+
+    accepted_registration = post_register_response.json()
+    registration_status_location = post_register_response.headers.get("Location")
+
+    if not registration_status_location:
+        raise RuntimeError("Registration accepted but no Location header was returned")
+```
+
+</details>
+
+<details>
+<summary><b>Go</b></summary>
+
+```go
+package main
+
+import (
+    "bytes"
+    "crypto/tls"
+    "crypto/x509"
+    "encoding/json"
+    "fmt"
+    "net/http"
+)
+
+func main() {
+    subjectOfCareID := "6df5b694-b871-427c-86f8-b09ba54f9770"
+    url := fmt.Sprintf("https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/%s/registration", subjectOfCareID)
+
+    registerRequestBody := map[string]any{
+        "nhsNumber": map[string]any{
+            "value": "9658218873",
+            "statusIndicator": map[string]string{"code": "01", "display": "Number present and verified"},
+        },
+        "name": map[string]string{"given": "AMBERLEY", "family": "JINEN"},
+        "sex": map[string]string{"code": "2", "display": "Female"},
+        "dateOfBirth": "1944-06-28",
+        "homeAddress": map[string]any{
+            "addressEntry1": "101 COLLEGE ROAD",
+            "addressEntry2": "EPSOM",
+            "addressEntry3": "SURREY",
+            "postCode":     "KT17 4HY",
+            "country": map[string]string{"code": "GB", "display": "United Kingdom of Great Britain and Northern Ireland"},
+        },
+    }
+
+    payload, err := json.Marshal(registerRequestBody)
+    if err != nil {
+        panic(err)
+    }
+
+    caPool := x509.NewCertPool()
+    if ok := caPool.AppendCertsFromPEM([]byte("ISSUER_CA_PEM")); !ok {
+        panic("failed to parse issuer CA")
+    }
+
+    cert, err := tls.LoadX509KeyPair("CLIENT_CERT_PEM_PATH", "CLIENT_KEY_PEM_PATH")
+    if err != nil {
+        panic(err)
+    }
+
+    client := &http.Client{
+        Transport: &http.Transport{
+            TLSClientConfig: &tls.Config{
+                Certificates: []tls.Certificate{cert},
+                RootCAs:      caPool,
+                MinVersion:   tls.VersionTLS12,
+            },
+        },
+    }
+
+    req, err := http.NewRequest(http.MethodPost, url, bytes.NewReader(payload))
+    if err != nil {
+        panic(err)
+    }
+
+    req.Header.Set("Authorization", "Bearer ACCESS_TOKEN")
+    req.Header.Set("Accept", "application/json")
+    req.Header.Set("Content-Type", "application/json")
+
+    postRegisterResponse, err := client.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer postRegisterResponse.Body.Close()
+
+    if postRegisterResponse.StatusCode != http.StatusAccepted {
+        panic(fmt.Sprintf("request to %s returned HTTP %d", url, postRegisterResponse.StatusCode))
+    }
+
+    var acceptedRegistration map[string]any
+    if err := json.NewDecoder(postRegisterResponse.Body).Decode(&acceptedRegistration); err != nil {
+        panic(err)
+    }
+
+    registrationStatusLocation := postRegisterResponse.Header.Get("Location")
+    if registrationStatusLocation == "" {
+        panic("registration accepted but no Location header was returned")
+    }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Typescript/Node (Alias)</b></summary>
+
+```typescript
+import { Agent } from 'undici';
+
+const url = `https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/register`;
+
+const registerRequestBody = {
+    subjectOfCareId: '6df5b694-b871-427c-86f8-b09ba54f9770',
+    nhsNumber: {
+        value: '9658218873',
+        statusIndicator: {
+            code: '01',
+            display: 'Number present and verified'
+        }
+    },
+    name: {
+        given: 'AMBERLEY',
+        family: 'JINEN'
+    },
+    sex: {
+        code: '2',
+        display: 'Female'
+    },
+    dateOfBirth: '1944-06-28',
+    homeAddress: {
+        addressEntry1: '101 COLLEGE ROAD',
+        addressEntry2: 'EPSOM',
+        addressEntry3: 'SURREY',
+        postCode: 'KT17 4HY',
+        country: {
+            code: 'GB',
+            display: 'United Kingdom of Great Britain and Northern Ireland'
+        }
+    }
+};
+
+const postRegisterResponse = await fetch(url, {
+    method: 'POST',
+    headers: {
+        Authorization: 'Bearer ACCESS_TOKEN', // token from previous step
+        Accept: 'application/json',
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(registerRequestBody),
+    dispatcher: new Agent({
+        connect: {
+            ca: 'ISSUER_CA_PEM',
+            cert: 'CLIENT_CERT_PEM',
+            key: 'CLIENT_KEY_PEM',
+            passphrase: 'CLIENT_KEY_PASSPHRASE',
+            rejectUnauthorized: true
+        }
+    })
+} as RequestInit);
+
+if (postRegisterResponse.status !== 202) {
+    throw new Error(`Request to ${url} returned HTTP ${postRegisterResponse.status}`);
+}
+
+const acceptedRegistration = await postRegisterResponse.json();
+const registrationStatusLocation = postRegisterResponse.headers.get('Location');
+
+if (!registrationStatusLocation) {
+    throw new Error('Registration accepted but no Location header was returned');
+}
+```
+
+</details>
 
 ### Step 4: Process the Registration Result in the Application
 
-After the registration request is processed, the application receives a response indicating the outcome of the operation.
+Registration is asynchronous, so callers should treat the `POST` response as an acknowledgement (`202 Accepted`) and use the registration read endpoint to check current status whenever needed.
 
 At this stage, the consuming application might:
 
-*   Confirm successful registration to the user
-*   Record identifiers or correlation IDs for audit purposes
-*   Proceed with subsequent workflows (for example, publishing About Me data)
+*   Show status in a user interface by calling `GET /care-actors/subjects-of-care/{subjectOfCareId}/registration`
+*   Perform manual checks on demand (for example, from an admin screen)
+*   Run automatic background checks until a terminal status is reached
+*   Record identifiers, status changes, and reasons for audit/support workflows
 
 #### Example Responses
 
-The examples below show simplified response shapes to illustrate typical outcomes. Actual responses may vary by environment and configuration.
+The examples below show simplified registration status responses that may be returned from `GET /care-actors/subjects-of-care/{subjectOfCareId}/registration`.
 
 <details>
-<summary><b></b>
+<summary><b>Registration Error</b></summary>
+
+```json
+{
+    "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
+    "status": "error",
+    "reason": "Patient is already registered for this provider",
+    "updatedAt": "2026-04-22T10:17:44Z"
+}
+```
+
 </details>
 
-Applications should be prepared to handle each outcome appropriately and avoid assuming immediate completion in all cases.
+<details>
+<summary><b>Registration Fail</b></summary>
 
+```json
+{
+    "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
+    "status": "fail",
+    "reason": "Subject of Care trace did not return a unique match",
+    "updatedAt": "2026-04-22T10:18:12Z"
+}
+```
 
-### Step 5: Retrieve Registration Statuses
+</details>
 
-In some scenarios, registration may be **asynchronous** or subject to validation. Applications may therefore need to retrieve the **current registration status** for a Subject of Care.
+Applications should be prepared to handle each outcome appropriately and avoid assuming immediate completion.
+
+### Step 5: Retrieve Registration Status (Optional)
+
+Registration is **asynchronous** and subject to platform validation. Applications may therefore need to retrieve the **current registration status** for a Subject of Care.
 
 This typically involves:
 
-*   Calling a MODS Adapter or platform endpoint
-*   Supplying the Subject of Care identifier
+*   Reading the `Location` header returned from the `POST` response in Step 3
+*   Calling that registration URL with `GET`
 *   Interpreting the returned status and any associated metadata
 
 Use this step to:
@@ -515,7 +962,217 @@ Use this step to:
 *   Detect failures or validation issues
 *   Drive subsequent processing or user messaging
 
-*(Insert registration status retrieval example here)*
+#### Code Examples
+
+<details>
+<summary><b>Typescript/Node</b></summary>
+
+```typescript
+import { Agent } from 'undici';
+
+const registrationStatusUrl = 'REGISTRATION_STATUS_LOCATION_FROM_STEP_3';
+
+const getRegistrationStatus = await fetch(registrationStatusUrl, {
+    method: 'GET',
+    headers: {
+        Authorization: 'Bearer ACCESS_TOKEN', // token from previous step
+        Accept: 'application/json',
+        'Content-Type': 'application/json'
+    },
+    dispatcher: new Agent({
+        connect: {
+            ca: 'ISSUER_CA_PEM',
+            cert: 'CLIENT_CERT_PEM',
+            key: 'CLIENT_KEY_PEM',
+            passphrase: 'CLIENT_KEY_PASSPHRASE',
+            rejectUnauthorized: true
+        }
+    })
+} as RequestInit);
+
+if (!getRegistrationStatus.ok) {
+    throw new Error(`Request to ${registrationStatusUrl} returned an error`);
+}
+
+const registrationStatusResponse = await getRegistrationStatus.json();
+
+```
+</details>
+
+<details>
+<summary><b>C# (.NET)</b></summary>
+
+```csharp
+using System.Net.Http.Headers;
+using System.Security.Cryptography.X509Certificates;
+
+var registrationStatusUrl = "REGISTRATION_STATUS_LOCATION_FROM_STEP_3";
+
+var caCertificate = X509Certificate2.CreateFromPem("ISSUER_CA_PEM");
+var clientCertificate = X509Certificate2.CreateFromEncryptedPem(
+    "CLIENT_CERT_PEM",
+    "CLIENT_KEY_PEM",
+    "CLIENT_KEY_PASSPHRASE"
+);
+
+var handler = new HttpClientHandler();
+handler.ClientCertificates.Add(clientCertificate);
+handler.ServerCertificateCustomValidationCallback = (_, serverCert, _, _) =>
+{
+    if (serverCert is null) return false;
+
+    using var chain = new X509Chain();
+    chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+    chain.ChainPolicy.TrustMode = X509ChainTrustMode.CustomRootTrust;
+    chain.ChainPolicy.CustomTrustStore.Add(caCertificate);
+    return chain.Build(serverCert);
+};
+
+using var httpClient = new HttpClient(handler);
+using var request = new HttpRequestMessage(HttpMethod.Get, registrationStatusUrl);
+request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "ACCESS_TOKEN");
+request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+using var getRegistrationStatus = await httpClient.SendAsync(request);
+if (!getRegistrationStatus.IsSuccessStatusCode)
+{
+    throw new Exception($"Request to {registrationStatusUrl} returned an error");
+}
+
+var registrationStatusResponse = await getRegistrationStatus.Content.ReadAsStringAsync();
+```
+
+</details>
+
+<details>
+<summary><b>Python</b></summary>
+
+```python
+import ssl
+import httpx
+
+registration_status_url = "REGISTRATION_STATUS_LOCATION_FROM_STEP_3"
+
+ssl_context = ssl.create_default_context(cadata="ISSUER_CA_PEM")
+ssl_context.load_cert_chain(
+    certfile="CLIENT_CERT_PEM_PATH",
+    keyfile="CLIENT_KEY_PEM_PATH",
+    password="CLIENT_KEY_PASSPHRASE",
+)
+
+with httpx.Client(verify=ssl_context) as client:
+    get_registration_status = client.get(
+        registration_status_url,
+        headers={
+            "Authorization": "Bearer ACCESS_TOKEN",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+        },
+    )
+
+    if not get_registration_status.is_success:
+        raise RuntimeError(f"Request to {registration_status_url} returned an error")
+
+    registration_status_response = get_registration_status.json()
+```
+
+</details>
+
+<details>
+<summary><b>Go</b></summary>
+
+```go
+package main
+
+import (
+    "crypto/tls"
+    "crypto/x509"
+    "encoding/json"
+    "fmt"
+    "net/http"
+)
+
+func main() {
+    registrationStatusURL := "REGISTRATION_STATUS_LOCATION_FROM_STEP_3"
+
+    caPool := x509.NewCertPool()
+    if ok := caPool.AppendCertsFromPEM([]byte("ISSUER_CA_PEM")); !ok {
+        panic("failed to parse issuer CA")
+    }
+
+    cert, err := tls.LoadX509KeyPair("CLIENT_CERT_PEM_PATH", "CLIENT_KEY_PEM_PATH")
+    if err != nil {
+        panic(err)
+    }
+
+    client := &http.Client{
+        Transport: &http.Transport{
+            TLSClientConfig: &tls.Config{
+                Certificates: []tls.Certificate{cert},
+                RootCAs:      caPool,
+                MinVersion:   tls.VersionTLS12,
+            },
+        },
+    }
+
+    req, err := http.NewRequest(http.MethodGet, registrationStatusURL, nil)
+    if err != nil {
+        panic(err)
+    }
+
+    req.Header.Set("Authorization", "Bearer ACCESS_TOKEN")
+    req.Header.Set("Accept", "application/json")
+    req.Header.Set("Content-Type", "application/json")
+
+    getRegistrationStatus, err := client.Do(req)
+    if err != nil {
+        panic(err)
+    }
+    defer getRegistrationStatus.Body.Close()
+
+    if getRegistrationStatus.StatusCode < 200 || getRegistrationStatus.StatusCode >= 300 {
+        panic(fmt.Sprintf("request to %s returned an error", registrationStatusURL))
+    }
+
+    var registrationStatusResponse map[string]any
+    if err := json.NewDecoder(getRegistrationStatus.Body).Decode(&registrationStatusResponse); err != nil {
+        panic(err)
+    }
+}
+```
+
+</details>
+
+#### Example Responses
+
+<details>
+<summary><b>Registration Failure/Error</b></summary>
+
+```json
+{
+    "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
+    "status": "error",
+    "reason": "Patient is already registered for this provider",
+    "updatedAt": "2026-04-22T10:17:44Z"
+}
+
+```
+
+</details>
+
+<details>
+<summary><b>Successful Registration</b></summary>
+
+```json
+{
+    "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
+    "status": "success",
+    "updatedAt": "2026-04-22T10:17:12Z"
+}
+```
+
+</details>
+
 
 ## Troubleshooting
 
