@@ -917,6 +917,19 @@ At this stage, the consuming application might:
 The examples below show simplified registration status responses that may be returned from `GET /care-actors/subjects-of-care/{subjectOfCareId}/registration`.
 
 <details>
+<summary><b>Successful Registration</b></summary>
+
+```json
+{
+    "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
+    "status": "success",
+    "updatedAt": "2026-04-22T10:17:12Z"
+}
+```
+
+</details>
+
+<details>
 <summary><b>Registration Error</b></summary>
 
 ```json
@@ -1172,7 +1185,6 @@ func main() {
 ```
 
 </details>
-
 
 ## Troubleshooting
 
