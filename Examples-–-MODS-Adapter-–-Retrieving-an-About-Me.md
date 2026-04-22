@@ -951,6 +951,257 @@ Examples include:
 
 The exact handling of the result is application‑specific and outside the scope of this example.
 
+#### Example Responses
+
+<details>
+<summary><b>About Me - Before Transform (FHIR)</b></summary>
+
+```json
+{
+    "id": "A30045.659713f0-e8a6-4b32-87b1-c85d773f7942",
+    "meta": {
+        "tag": [
+            {
+                "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-FhirStructureMapCatalog-1",
+                "code": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/StructureMap/Observation-AboutMe-AboutMe"
+            },
+            {
+                "system": "https://yhcr.nhs.uk/Source",
+                "code": "A30045",
+                "display": "Rosebridge Residential Care"
+            },
+            {
+                "system": "https://yhcr.nhs.uk/Provenance",
+                "code": "A30045",
+                "display": "Rosebridge Residential Care"
+            }
+        ],
+        "profile": [
+            "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/StructureDefinition/MODS-AboutMeObservation|0.1.0"
+        ],
+        "versionId": "1",
+        "lastUpdated": "2026-03-16T19:54:12.951Z"
+    },
+    "status": "final",
+    "subject": {
+        "reference": "Patient/SCIP.57695400-96b5-4696-aa82-7724b272e15b",
+        "display": "Amberley Jinen"
+    },
+    "performer": [
+        {
+            "reference": "Practitioner/A30045.7dd42e58-ddfc-47d9-96ba-cdf3bc12d8c0",
+            "display": "Laura Bennett"
+        }
+    ],
+    "category": [
+        {
+            "coding": [
+                {
+                    "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-ObservationCategory-1",
+                    "code": "1",
+                    "display": "Assessment and Planning"
+                }
+            ]
+        }
+    ],
+    "code": {
+        "coding": [
+            {
+                "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-ObservationCode-1",
+                "code": "4",
+                "display": "About me"
+            }
+        ]
+    },
+    "effectiveDateTime": "2025-05-04T08:45:00+01:00",
+    "component": [
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-AboutMeSectionCode-1",
+                        "code": "people-who-are-important-to-me",
+                        "display": "People who are important to me"
+                    }
+                ]
+            },
+            "valueString": "My husband is the most important person in my life. We live together at home, and he has been my main source of emotional support, especially during recent changes to my health and following my hospital stay. Being close to him and knowing how he is doing helps me feel settled and reassured. I may speak about him often, particularly if I am feeling uncertain or tired.Family relationships are very important to me, and although not all relatives live nearby, staying connected to them matters a great deal. I value regular contact, whether through visits, phone calls, or messages passed on by staff. Knowing that people I care about are aware of how I am doing helps me feel supported and less anxious in unfamiliar environments.I appreciate staff taking the time to understand who is important to me and to involve them where appropriate, especially when decisions are being made or when I need reassurance."
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-AboutMeSectionCode-1",
+                        "code": "my-wellness",
+                        "display": "My wellness"
+                    }
+                ]
+            },
+            "valueString": "My wellbeing is closely linked to feeling safe, understood, and respected. After my recent hospital discharge, I may feel more tired than usual and need time to adjust to a new routine in a short-term residential setting. Familiar patterns, clear explanations, and a calm environment all help me feel more comfortable and supported.Emotionally, I feel most well when I am treated with kindness and patience. Changes, particularly when they happen quickly or without explanation, can be unsettling for me. Having time to process information and ask questions helps me feel more in control of my situation.Rest, good nutrition, and gentle encouragement to take part in daily activities all contribute positively to my sense of wellness. I value being supported at my own pace and in a way that recognises my individuality."
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-AboutMeSectionCode-1",
+                        "code": "supported-to-write-this-by",
+                        "display": "Supported to write this by"
+                    }
+                ]
+            },
+            "valueString": "This About Me record has been written with support from Emma Wright, a care worker involved in my assessment following my recent hospital discharge.While I may not have written every word myself, the content is intended to reflect what matters to me and how I wish to be understood by those supporting my care. I have been involved as much as possible, with information explained clearly so that I could confirm whether it felt accurate and appropriate.Where there are gaps or uncertainties, I welcome gentle conversations to help clarify my views and preferences. This record should be seen as something that can change and develop over time as people get to know me better."
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-AboutMeSectionCode-1",
+                        "code": "please-do-and-please-dont",
+                        "display": "Please do and please dont"
+                    }
+                ]
+            },
+            "valueString": "Please do speak to me respectfully and directly, even if others are present. I appreciate being included in conversations about my care and having things explained clearly, without rushing. Taking a calm and friendly approach helps me feel at ease.Please don’t assume that I have understood everything straight away. English is my second language, and while I manage well, I may need information repeated or explained in a different way. Avoid using unfamiliar terms without explanation, and please check that I am comfortable before moving on.Please do be patient if I need extra time to respond or make decisions. Please don’t make changes without letting me know, as unexpected changes can make me feel unsettled."
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-AboutMeSectionCode-1",
+                        "code": "how-i-communicate",
+                        "display": "How I communicate and how to communicate with me"
+                    }
+                ]
+            },
+            "valueString": "I communicate best through clear, simple spoken English, supported by a calm tone and unhurried pace. I may need time to process what is being said, particularly if the information is new or complex. It helps when staff check my understanding rather than assuming I have followed everything.I appreciate being given opportunities to ask questions and to express how I am feeling. Non-verbal communication, such as facial expressions and body language, is important to me, and I respond well to warmth and reassurance.If I seem quiet or unsure, it may be because I need encouragement or a different way of explaining things. Gentle prompts and reassurance can help me feel more confident in expressing myself"
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-AboutMeSectionCode-1",
+                        "code": "also-worth-knowing-about-me",
+                        "display": "Also worth knowing about me"
+                    }
+                ]
+            },
+            "valueString": "My background and life experiences are important to who I am. I identify as a Bangladeshi / British Asian woman, and while my religion is currently recorded as not known, this is something I may wish to discuss further as part of my care planning. Being asked respectfully about what matters to me culturally is important.Because of previous changes of address, some of my personal details have not always been recorded consistently across systems. This can be frustrating, and I appreciate staff taking care to check information with me rather than relying solely on records.I value dignity, privacy, and being treated as an individual rather than just a patient or resident."
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-AboutMeSectionCode-1",
+                        "code": "what-is-most-important-to-me",
+                        "display": "What is most important to me"
+                    }
+                ]
+            },
+            "valueString": "What matters most to me is feeling respected, safe, and listened to. I want to feel that my views and preferences are taken seriously and that I am involved in decisions about my care wherever possible.Maintaining a sense of independence is important to me, even when I need support. I appreciate encouragement to do things for myself, with help offered in a way that feels supportive rather than taking over.Staying connected to my husband and family, and knowing that my cultural background and personal values are acknowledged, are central to my sense of wellbeing."
+        },
+        {
+            "code": {
+                "coding": [
+                    {
+                        "system": "https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-AboutMeSectionCode-1",
+                        "code": "how-and-when-to-support-me",
+                        "display": "How and when to support me"
+                    }
+                ]
+            },
+            "valueString": "I benefit most from support that is calm, consistent, and clearly explained. When offering help, it is important to tell me what is going to happen and why, and to give me time to prepare. This is especially helpful during personal care, changes to routine, or when attending appointments.I may need additional reassurance in unfamiliar environments or when there are lots of people around. Support that is offered gently and respectfully helps me feel more confident and reduces anxiety. If I appear hesitant, encouragement and clear explanations can help me engage.My support needs may change depending on how tired or settled I feel. Paying attention to how I am responding and adapting support accordingly helps me feel understood and well cared for."
+        }
+    ],
+    "resourceType": "Observation"
+}
+```
+</details>
+
+<details>
+<summary><b>About Me - After Transform (MODS)</b></summary>
+
+```json
+{
+    "id": "659713f0-e8a6-4b32-87b1-c85d773f7942",
+    "meta": {
+        "dataClass": {
+            "name": "About Me"
+        }
+    },
+    "subjectOfCare": {
+        "id": "57695400-96b5-4696-aa82-7724b272e15b",
+        "type": "SubjectOfCare",
+        "display": "Amberley Jinen"
+    },
+    "careWorker": {
+        "id": "7dd42e58-ddfc-47d9-96ba-cdf3bc12d8c0",
+        "type": "CareWorker",
+        "display": "Laura Bennett"
+    },
+    "date": "2025-05-04T08:45:00+01:00",
+    "sections": [
+        {
+            "title": {
+                "code": "people-who-are-important-to-me",
+                "display": "People who are important to me"
+            },
+            "content": "My husband is the most important person in my life. We live together at home, and he has been my main source of emotional support, especially during recent changes to my health and following my hospital stay. Being close to him and knowing how he is doing helps me feel settled and reassured. I may speak about him often, particularly if I am feeling uncertain or tired.Family relationships are very important to me, and although not all relatives live nearby, staying connected to them matters a great deal. I value regular contact, whether through visits, phone calls, or messages passed on by staff. Knowing that people I care about are aware of how I am doing helps me feel supported and less anxious in unfamiliar environments.I appreciate staff taking the time to understand who is important to me and to involve them where appropriate, especially when decisions are being made or when I need reassurance."
+        },
+        {
+            "title": {
+                "code": "my-wellness",
+                "display": "My wellness"
+            },
+            "content": "My wellbeing is closely linked to feeling safe, understood, and respected. After my recent hospital discharge, I may feel more tired than usual and need time to adjust to a new routine in a short-term residential setting. Familiar patterns, clear explanations, and a calm environment all help me feel more comfortable and supported.Emotionally, I feel most well when I am treated with kindness and patience. Changes, particularly when they happen quickly or without explanation, can be unsettling for me. Having time to process information and ask questions helps me feel more in control of my situation.Rest, good nutrition, and gentle encouragement to take part in daily activities all contribute positively to my sense of wellness. I value being supported at my own pace and in a way that recognises my individuality."
+        },
+        {
+            "title": {
+                "code": "supported-to-write-this-by",
+                "display": "Supported to write this by"
+            },
+            "content": "This About Me record has been written with support from Emma Wright, a care worker involved in my assessment following my recent hospital discharge.While I may not have written every word myself, the content is intended to reflect what matters to me and how I wish to be understood by those supporting my care. I have been involved as much as possible, with information explained clearly so that I could confirm whether it felt accurate and appropriate.Where there are gaps or uncertainties, I welcome gentle conversations to help clarify my views and preferences. This record should be seen as something that can change and develop over time as people get to know me better."
+        },
+        {
+            "title": {
+                "code": "please-do-and-please-dont",
+                "display": "Please do and please dont"
+            },
+            "content": "Please do speak to me respectfully and directly, even if others are present. I appreciate being included in conversations about my care and having things explained clearly, without rushing. Taking a calm and friendly approach helps me feel at ease.Please don’t assume that I have understood everything straight away. English is my second language, and while I manage well, I may need information repeated or explained in a different way. Avoid using unfamiliar terms without explanation, and please check that I am comfortable before moving on.Please do be patient if I need extra time to respond or make decisions. Please don’t make changes without letting me know, as unexpected changes can make me feel unsettled."
+        },
+        {
+            "title": {
+                "code": "how-i-communicate",
+                "display": "How I communicate and how to communicate with me"
+            },
+            "content": "I communicate best through clear, simple spoken English, supported by a calm tone and unhurried pace. I may need time to process what is being said, particularly if the information is new or complex. It helps when staff check my understanding rather than assuming I have followed everything.I appreciate being given opportunities to ask questions and to express how I am feeling. Non-verbal communication, such as facial expressions and body language, is important to me, and I respond well to warmth and reassurance.If I seem quiet or unsure, it may be because I need encouragement or a different way of explaining things. Gentle prompts and reassurance can help me feel more confident in expressing myself"
+        },
+        {
+            "title": {
+                "code": "also-worth-knowing-about-me",
+                "display": "Also worth knowing about me"
+            },
+            "content": "My background and life experiences are important to who I am. I identify as a Bangladeshi / British Asian woman, and while my religion is currently recorded as not known, this is something I may wish to discuss further as part of my care planning. Being asked respectfully about what matters to me culturally is important.Because of previous changes of address, some of my personal details have not always been recorded consistently across systems. This can be frustrating, and I appreciate staff taking care to check information with me rather than relying solely on records.I value dignity, privacy, and being treated as an individual rather than just a patient or resident."
+        },
+        {
+            "title": {
+                "code": "what-is-most-important-to-me",
+                "display": "What is most important to me"
+            },
+            "content": "What matters most to me is feeling respected, safe, and listened to. I want to feel that my views and preferences are taken seriously and that I am involved in decisions about my care wherever possible.Maintaining a sense of independence is important to me, even when I need support. I appreciate encouragement to do things for myself, with help offered in a way that feels supportive rather than taking over.Staying connected to my husband and family, and knowing that my cultural background and personal values are acknowledged, are central to my sense of wellbeing."
+        },
+        {
+            "title": {
+                "code": "how-and-when-to-support-me",
+                "display": "How and when to support me"
+            },
+            "content": "I benefit most from support that is calm, consistent, and clearly explained. When offering help, it is important to tell me what is going to happen and why, and to give me time to prepare. This is especially helpful during personal care, changes to routine, or when attending appointments.I may need additional reassurance in unfamiliar environments or when there are lots of people around. Support that is offered gently and respectfully helps me feel more confident and reduces anxiety. If I appear hesitant, encouragement and clear explanations can help me engage.My support needs may change depending on how tired or settled I feel. Paying attention to how I am responding and adapting support accordingly helps me feel understood and well cared for."
+        }
+    ]
+}
+```
+
+</details>
+
 ## Troubleshooting
 
 The following sections outline common issues encountered when implementing this flow.
