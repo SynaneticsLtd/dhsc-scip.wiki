@@ -828,6 +828,10 @@ The consuming application may:
 
 #### Example Responses
 
+💡**HTTP Response Status Code:**  
+*   If a record is created: **201**
+*   If a record is updated: **200**
+
 <details>
 <summary><b>Success - MODS About Me</b></summary>
 
