@@ -22,6 +22,7 @@
 - [[Examples – Overview]]
 - [[Examples – MODS Adapter – Registering a Patient]]
 - [[Examples – MODS Adapter – Tracing a Patient's NHS Number]]
+- [[Examples – MODS Adapter – Publishing an About Me]]
 - [[Examples – MODS Adapter – Retrieving an About Me]]
 
 ## Hackdays & Events
