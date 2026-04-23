@@ -110,6 +110,11 @@ The secrets record will include:
 
 All credentials should be handled securely and accessed only by systems or individuals who require them.
 
+> `.pem` formatted content (certificates and keys) may be Base64 encoded. This will be indicated in the record - Base64 encoded data will require decoding before use.
+
+⚠️ **Important:**  
+Secrets are shared via NordPass and you will receive a link from `support@nordpass.com` containing the details. You will need to create a NordPass account to access the record.
+
 ## Using the Provided Credentials
 
 The materials in the secrets record are required to:
