@@ -13,7 +13,7 @@ The hacks will reference this test data directly, so completing these steps in a
 ⚠️ **Important:**  
 All example data presented in this document — including NHS Numbers, demographic details, and related information — is **entirely synthetic** and intended for **demonstration and development purposes only**. Any resemblance to actual individuals, whether living or dead, is purely coincidental.
 
-> Unless otherwise stated, all test data is provided as Newline Delimeted JSON (`ndjson`)
+> Unless otherwise stated, all test data is provided as Newline Delimited JSON (`ndjson`)
 
 ## Hackday: Leeds, May 2026
 
