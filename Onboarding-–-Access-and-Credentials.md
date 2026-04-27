@@ -120,7 +120,7 @@ Secrets are shared via NordPass and you will receive a link from `support@nordpa
 The materials in the secrets record are required to:
 
 *   [[Authentication – Getting a JSON Web Token]]
-*   [[Make requests to the platform]]
+*   Try out any of the Examples: [[Examples – Overview]]
 
 Mutual TLS must be configured using the issued client certificate before attempting to request a token.
 
