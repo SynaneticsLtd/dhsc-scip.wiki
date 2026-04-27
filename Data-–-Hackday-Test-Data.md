@@ -19,8 +19,8 @@ All example data presented in this document — including NHS Numbers, demograph
 
 ### Notes
 
-- There are 7 example subject of care registrations in total. This is the output required to fulfill [[Example – Registering a Patient]]
-- Each subject of care has a single About Me record. 
+- There are 7 example subject of care registrations in total. This is the output required to fulfill [[Examples – MODS Adapter – Registering a Patient]]
+- Each subject of care has a single About Me record. These are needed to fulfill [[Examples – MODS Adapter – Publishing an About Me]] and [[Examples – MODS Adapter – Retrieving an About Me]]
 - When creating test data, you should create a pair, e.g. for each subject of care record you create, create the corresponding About Me.  
 
 ### Files
