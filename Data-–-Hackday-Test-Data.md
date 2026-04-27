@@ -27,5 +27,5 @@ All example data presented in this document — including NHS Numbers, demograph
 
 |Data|Used in example(s)|Download|
 |----|------------------|--------|
-|Subjects Of Care|[[Example – MODS Adapter – Registering a Patient]]|[subjects-of-care](./assets/data/hackday-may-2026/subjects-of-care.ndjson)|
-|About Me|[[Example – MODS Adapter – Publishing an About Me]],[[Example – MODS Adapter – Retrieving an About Me]]|[about-me](./assets/data/hackday-may-2026/about-me.ndjson)|
+|Subjects Of Care|[[Examples – MODS Adapter – Registering a Patient]]|[subjects-of-care](./assets/data/hackday-may-2026/subjects-of-care.ndjson)|
+|About Me|[[Examples – MODS Adapter – Publishing an About Me]], [[Examples – MODS Adapter – Retrieving an About Me]]|[about-me](./assets/data/hackday-may-2026/about-me.ndjson)|
