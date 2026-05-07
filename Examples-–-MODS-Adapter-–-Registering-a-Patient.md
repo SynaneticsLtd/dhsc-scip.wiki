@@ -995,19 +995,6 @@ At this stage, the consuming application might:
 The examples below show simplified registration status responses that may be returned from `GET /care-actors/subjects-of-care/{subjectOfCareId}/registration`.
 
 <details>
-<summary><b>Successful Registration</b></summary>
-
-```json
-{
-    "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
-    "status": "success",
-    "updatedAt": "2026-04-22T10:17:12Z"
-}
-```
-
-</details>
-
-<details>
 <summary><b>Registration Error</b></summary>
 
 ```json
@@ -1017,19 +1004,35 @@ The examples below show simplified registration status responses that may be ret
     "reason": "Patient is already registered for this provider",
     "updatedAt": "2026-04-22T10:17:44Z"
 }
+
 ```
 
 </details>
 
 <details>
-<summary><b>Registration Fail</b></summary>
+<summary><b>Registration Failure (Permanent)</b></summary>
 
 ```json
 {
     "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
-    "status": "fail",
-    "reason": "Subject of Care trace did not return a unique match",
-    "updatedAt": "2026-04-22T10:18:12Z"
+    "status": "failed",
+    "reason": "This resource has failed PIX registration",
+    "diagnostics":"SMSP Error (could not create linkage): Patient has a permanently failed PDS trace status - not tracing",
+    "updatedAt": "2026-04-22T10:17:44Z"
+}
+
+```
+
+</details>
+
+<details>
+<summary><b>Successful Registration</b></summary>
+
+```json
+{
+    "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
+    "status": "success",
+    "updatedAt": "2026-04-22T10:17:12Z"
 }
 ```
 
@@ -1237,13 +1240,29 @@ func main() {
 #### Example Responses
 
 <details>
-<summary><b>Registration Failure/Error</b></summary>
+<summary><b>Registration Error</b></summary>
 
 ```json
 {
     "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
     "status": "error",
     "reason": "Patient is already registered for this provider",
+    "updatedAt": "2026-04-22T10:17:44Z"
+}
+
+```
+
+</details>
+
+<details>
+<summary><b>Registration Failure (Permanent)</b></summary>
+
+```json
+{
+    "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
+    "status": "failed",
+    "reason": "This resource has failed PIX registration",
+    "diagnostics":"SMSP Error (could not create linkage): Patient has a permanently failed PDS trace status - not tracing",
     "updatedAt": "2026-04-22T10:17:44Z"
 }
 
