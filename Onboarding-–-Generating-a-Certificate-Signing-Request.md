@@ -176,7 +176,7 @@ Use `openssl s_client` to perform a full TLS handshake while presenting the clie
 
 ```bash
 openssl s_client \
-  -connect https://mods.dscrs.phase2.scip.synanetics.cloud:443 \
+  -connect fhir.phase2.scip.synanetics.cloud:443 \
   -cert client.crt \
   -key client.key \
   -CAfile issuer-ca.crt
