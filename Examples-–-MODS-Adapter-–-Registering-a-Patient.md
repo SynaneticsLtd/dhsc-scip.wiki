@@ -552,25 +552,25 @@ const registerRequestBody = {
         code: "1",
         display: "Male"
     },
+    "genderIdentity": {
+        "code": "1",
+        "display": "Male (including trans man)"
+    },
     maritalStatus: {
-        system: "https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status",
         code: "9",
         display: "Not known"
     },
     ethnicity: {
-        system: "https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity",
         code: "A",
         display: "White - British"
     },
     religion: {
         code: "N1",
-        display: "PATIENT Religion Unknown",
-        system: "https://data.digitisingsocialcare.co.uk/mods/v1/person-religion"
+        display: "PATIENT Religion Unknown"
     },
     sexualOrientation: {
         code: "20430005",
-        display: "Heterosexual",
-        system: "https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation"
+        display: "Heterosexual"
     },
     dateOfBirth: "1970-01-01",
     homeAddress: {
@@ -649,10 +649,11 @@ var registerRequestBody = new
     subjectOfCareId = "6df5b694-b871-427c-86f8-b09ba54f9770",
     name = new { given = "MIKE", family = "MEAKIN" },
     sex = new { code = "1", display = "Male" },
-    maritalStatus = new { system = "https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status", code = "9", display = "Not known" },
-    ethnicity = new { system = "https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity", code = "A", display = "White - British" },
-    religion = new { code = "N1", display = "PATIENT Religion Unknown", system = "https://data.digitisingsocialcare.co.uk/mods/v1/person-religion" },
-    sexualOrientation = new { code = "20430005", display = "Heterosexual", system = "https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation" },
+    genderIdentity = new { code = "1", display = "Male (including trans man)" },
+    maritalStatus = new { code = "9", display = "Not known" },
+    ethnicity = new { code = "A", display = "White - British" },
+    religion = new { code = "N1", display = "PATIENT Religion Unknown" },
+    sexualOrientation = new { code = "20430005", display = "Heterosexual" },
     dateOfBirth = "1970-01-01",
     homeAddress = new
     {
@@ -727,10 +728,11 @@ register_request_body = {
     "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
     "name": {"given": "MIKE", "family": "MEAKIN"},
     "sex": {"code": "1", "display": "Male"},
-    "maritalStatus": {"system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status", "code": "9", "display": "Not known"},
-    "ethnicity": {"system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity", "code": "A", "display": "White - British"},
-    "religion": {"code": "N1", "display": "PATIENT Religion Unknown", "system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-religion"},
-    "sexualOrientation": {"code": "20430005", "display": "Heterosexual", "system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation"},
+    "genderIdentity": {"code": "1", "display": "Male (including trans man)"},
+    "maritalStatus": {"code": "9", "display": "Not known"},
+    "ethnicity": {"code": "A", "display": "White - British"},
+    "religion": {"code": "N1", "display": "PATIENT Religion Unknown"},
+    "sexualOrientation": {"code": "20430005", "display": "Heterosexual"},
     "dateOfBirth": "1970-01-01",
     "homeAddress": {
         "addressEntry1": "8 Box Road",
@@ -801,10 +803,11 @@ func main() {
         "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
         "name": map[string]string{"given": "MIKE", "family": "MEAKIN"},
         "sex": map[string]string{"code": "1", "display": "Male"},
-        "maritalStatus": map[string]string{"system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status", "code": "9", "display": "Not known"},
-        "ethnicity": map[string]string{"system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity", "code": "A", "display": "White - British"},
-        "religion": map[string]string{"code": "N1", "display": "PATIENT Religion Unknown", "system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-religion"},
-        "sexualOrientation": map[string]string{"code": "20430005", "display": "Heterosexual", "system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation"},
+        "genderIdentity": map[string]string{"code": "1", "display": "Male (including trans man)"},
+        "maritalStatus": map[string]string{"code": "9", "display": "Not known"},
+        "ethnicity": map[string]string{"code": "A", "display": "White - British"},
+        "religion": map[string]string{"code": "N1", "display": "PATIENT Religion Unknown"},
+        "sexualOrientation": map[string]string{"code": "20430005", "display": "Heterosexual"},
         "dateOfBirth": "1970-01-01",
         "homeAddress": map[string]any{
             "addressEntry1": "8 Box Road",
@@ -897,24 +900,24 @@ const registerRequestBody = {
         display: 'Male'
     },
     maritalStatus: {
-        system: 'https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status',
         code: '9',
         display: 'Not known'
     },
     ethnicity: {
-        system: 'https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity',
         code: 'A',
         display: 'White - British'
     },
+    "genderIdentity": {
+        "code": "1",
+        "display": "Male (including trans man)"
+    },
     religion: {
         code: 'N1',
-        display: 'PATIENT Religion Unknown',
-        system: 'https://data.digitisingsocialcare.co.uk/mods/v1/person-religion'
+        display: 'PATIENT Religion Unknown'
     },
     sexualOrientation: {
         code: '20430005',
-        display: 'Heterosexual',
-        system: 'https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation'
+        display: 'Heterosexual'
     },
     dateOfBirth: '1970-01-01',
     homeAddress: {
