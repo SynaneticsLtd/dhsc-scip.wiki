@@ -543,32 +543,60 @@ const subjectOfCareId = '6df5b694-b871-427c-86f8-b09ba54f9770'; // see https://b
 const url = `https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/${subjectOfCareId}/registration`;
 
 const registerRequestBody = {
-    nhsNumber: {
-        value: '9658218873',
-            statusIndicator: {
-            code: '01',
-            display: 'Number present and verified'
-        }
-    },
+    subjectOfCareId: "7250cf6a-b028-4eee-8c10-402f13a6e4c6",
     name: {
-        given: 'AMBERLEY',
-        family: 'JINEN'
+        given: "MIKE",
+        family: "MEAKIN"
     },
     sex: {
-        code: '2',
-        display: 'Female'
+        code: "1",
+        display: "Male"
     },
-    dateOfBirth: '1944-06-28',
+    maritalStatus: {
+        system: "https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status",
+        code: "9",
+        display: "Not known"
+    },
+    ethnicity: {
+        system: "https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity",
+        code: "A",
+        display: "White - British"
+    },
+    religion: {
+        code: "N1",
+        display: "PATIENT Religion Unknown",
+        system: "https://data.digitisingsocialcare.co.uk/mods/v1/person-religion"
+    },
+    sexualOrientation: {
+        code: "20430005",
+        display: "Heterosexual",
+        system: "https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation"
+    },
+    dateOfBirth: "1970-01-01",
     homeAddress: {
-        addressEntry1: '101 COLLEGE ROAD',
-        addressEntry2: 'EPSOM',
-        addressEntry3: 'SURREY',
-        postCode: 'KT17 4HY',
+        addressEntry1: "8 Box Road",
+        addressEntry2: "London",
+        postCode: "W3 7JF",
         country: {
-            code: 'GB',
-            display: 'United Kingdom of Great Britain and Northern Ireland'
+            code: "GB",
+            display: "United Kingdom of Great Britain and Northern Ireland"
         }
-    }
+    },
+    nhsNumber: {
+        value: "9658218873",
+        statusIndicator: {
+            system: "https://fhir.hl7.org.uk/CodeSystem/UKCore-NHSNumberVerificationStatusEngland",
+            code: "01",
+            display: "Number present and verified"
+        }
+    },
+    nationalInsuranceNumber: "AA998877BB",
+    otherIdentifier: [
+        {
+            system: "https://example.org/Id/client-id",
+            value: "00125791"
+        }
+    ]
 };
 
 const postRegisterResponse = await fetch(url, {
@@ -618,22 +646,28 @@ var url = $"https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subje
 
 var registerRequestBody = new
 {
+    subjectOfCareId = "6df5b694-b871-427c-86f8-b09ba54f9770",
+    name = new { given = "MIKE", family = "MEAKIN" },
+    sex = new { code = "1", display = "Male" },
+    maritalStatus = new { system = "https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status", code = "9", display = "Not known" },
+    ethnicity = new { system = "https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity", code = "A", display = "White - British" },
+    religion = new { code = "N1", display = "PATIENT Religion Unknown", system = "https://data.digitisingsocialcare.co.uk/mods/v1/person-religion" },
+    sexualOrientation = new { code = "20430005", display = "Heterosexual", system = "https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation" },
+    dateOfBirth = "1970-01-01",
+    homeAddress = new
+    {
+        addressEntry1 = "8 Box Road",
+        addressEntry2 = "London",
+        postCode = "W3 7JF",
+        country = new { code = "GB", display = "United Kingdom of Great Britain and Northern Ireland" }
+    },
     nhsNumber = new
     {
         value = "9658218873",
-        statusIndicator = new { code = "01", display = "Number present and verified" }
+        statusIndicator = new { system = "https://fhir.hl7.org.uk/CodeSystem/UKCore-NHSNumberVerificationStatusEngland", code = "01", display = "Number present and verified" }
     },
-    name = new { given = "AMBERLEY", family = "JINEN" },
-    sex = new { code = "2", display = "Female" },
-    dateOfBirth = "1944-06-28",
-    homeAddress = new
-    {
-        addressEntry1 = "101 COLLEGE ROAD",
-        addressEntry2 = "EPSOM",
-        addressEntry3 = "SURREY",
-        postCode = "KT17 4HY",
-        country = new { code = "GB", display = "United Kingdom of Great Britain and Northern Ireland" }
-    }
+    nationalInsuranceNumber = "AA998877BB",
+    otherIdentifier = new[] { new { system = "https://example.org/Id/client-id", value = "00125791" } }
 };
 
 var caCertificate = X509Certificate2.CreateFromPem("ISSUER_CA_PEM");
@@ -690,20 +724,28 @@ subject_of_care_id = "6df5b694-b871-427c-86f8-b09ba54f9770"
 url = f"https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/{subject_of_care_id}/registration"
 
 register_request_body = {
-    "nhsNumber": {
-        "value": "9658218873",
-        "statusIndicator": {"code": "01", "display": "Number present and verified"},
-    },
-    "name": {"given": "AMBERLEY", "family": "JINEN"},
-    "sex": {"code": "2", "display": "Female"},
-    "dateOfBirth": "1944-06-28",
+    "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
+    "name": {"given": "MIKE", "family": "MEAKIN"},
+    "sex": {"code": "1", "display": "Male"},
+    "maritalStatus": {"system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status", "code": "9", "display": "Not known"},
+    "ethnicity": {"system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity", "code": "A", "display": "White - British"},
+    "religion": {"code": "N1", "display": "PATIENT Religion Unknown", "system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-religion"},
+    "sexualOrientation": {"code": "20430005", "display": "Heterosexual", "system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation"},
+    "dateOfBirth": "1970-01-01",
     "homeAddress": {
-        "addressEntry1": "101 COLLEGE ROAD",
-        "addressEntry2": "EPSOM",
-        "addressEntry3": "SURREY",
-        "postCode": "KT17 4HY",
+        "addressEntry1": "8 Box Road",
+        "addressEntry2": "London",
+        "postCode": "W3 7JF",
         "country": {"code": "GB", "display": "United Kingdom of Great Britain and Northern Ireland"},
     },
+    "nhsNumber": {
+        "value": "9658218873",
+        "statusIndicator": {"system": "https://fhir.hl7.org.uk/CodeSystem/UKCore-NHSNumberVerificationStatusEngland", "code": "01", "display": "Number present and verified"},
+    },
+    "nationalInsuranceNumber": "AA998877BB",
+    "otherIdentifier": [
+        {"system": "https://example.org/Id/client-id", "value": "00125791"}
+    ],
 }
 
 ssl_context = ssl.create_default_context(cadata="ISSUER_CA_PEM")
@@ -756,20 +798,26 @@ func main() {
     url := fmt.Sprintf("https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subjects-of-care/%s/registration", subjectOfCareID)
 
     registerRequestBody := map[string]any{
-        "nhsNumber": map[string]any{
-            "value": "9658218873",
-            "statusIndicator": map[string]string{"code": "01", "display": "Number present and verified"},
-        },
-        "name": map[string]string{"given": "AMBERLEY", "family": "JINEN"},
-        "sex": map[string]string{"code": "2", "display": "Female"},
-        "dateOfBirth": "1944-06-28",
+        "subjectOfCareId": "6df5b694-b871-427c-86f8-b09ba54f9770",
+        "name": map[string]string{"given": "MIKE", "family": "MEAKIN"},
+        "sex": map[string]string{"code": "1", "display": "Male"},
+        "maritalStatus": map[string]string{"system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status", "code": "9", "display": "Not known"},
+        "ethnicity": map[string]string{"system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity", "code": "A", "display": "White - British"},
+        "religion": map[string]string{"code": "N1", "display": "PATIENT Religion Unknown", "system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-religion"},
+        "sexualOrientation": map[string]string{"code": "20430005", "display": "Heterosexual", "system": "https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation"},
+        "dateOfBirth": "1970-01-01",
         "homeAddress": map[string]any{
-            "addressEntry1": "101 COLLEGE ROAD",
-            "addressEntry2": "EPSOM",
-            "addressEntry3": "SURREY",
-            "postCode":     "KT17 4HY",
+            "addressEntry1": "8 Box Road",
+            "addressEntry2": "London",
+            "postCode":     "W3 7JF",
             "country": map[string]string{"code": "GB", "display": "United Kingdom of Great Britain and Northern Ireland"},
         },
+        "nhsNumber": map[string]any{
+            "value": "9658218873",
+            "statusIndicator": map[string]string{"system": "https://fhir.hl7.org.uk/CodeSystem/UKCore-NHSNumberVerificationStatusEngland", "code": "01", "display": "Number present and verified"},
+        },
+        "nationalInsuranceNumber": "AA998877BB",
+        "otherIdentifier": []map[string]string{{"system": "https://example.org/Id/client-id", "value": "00125791"}},
     }
 
     payload, err := json.Marshal(registerRequestBody)
@@ -840,32 +888,59 @@ const url = `https://MODS_ADAPTER_ENDPOINT_URL/ODS_CODE/mods/v1/care-actors/subj
 
 const registerRequestBody = {
     subjectOfCareId: '6df5b694-b871-427c-86f8-b09ba54f9770',
-    nhsNumber: {
-        value: '9658218873',
-        statusIndicator: {
-            code: '01',
-            display: 'Number present and verified'
-        }
-    },
     name: {
-        given: 'AMBERLEY',
-        family: 'JINEN'
+        given: 'MIKE',
+        family: 'MEAKIN'
     },
     sex: {
-        code: '2',
-        display: 'Female'
+        code: '1',
+        display: 'Male'
     },
-    dateOfBirth: '1944-06-28',
+    maritalStatus: {
+        system: 'https://data.digitisingsocialcare.co.uk/mods/v1/person-marital-status',
+        code: '9',
+        display: 'Not known'
+    },
+    ethnicity: {
+        system: 'https://data.digitisingsocialcare.co.uk/mods/v1/person-ethnicity',
+        code: 'A',
+        display: 'White - British'
+    },
+    religion: {
+        code: 'N1',
+        display: 'PATIENT Religion Unknown',
+        system: 'https://data.digitisingsocialcare.co.uk/mods/v1/person-religion'
+    },
+    sexualOrientation: {
+        code: '20430005',
+        display: 'Heterosexual',
+        system: 'https://data.digitisingsocialcare.co.uk/mods/v1/person-sexual-orientation'
+    },
+    dateOfBirth: '1970-01-01',
     homeAddress: {
-        addressEntry1: '101 COLLEGE ROAD',
-        addressEntry2: 'EPSOM',
-        addressEntry3: 'SURREY',
-        postCode: 'KT17 4HY',
+        addressEntry1: '8 Box Road',
+        addressEntry2: 'London',
+        postCode: 'W3 7JF',
         country: {
             code: 'GB',
             display: 'United Kingdom of Great Britain and Northern Ireland'
         }
-    }
+    },
+    nhsNumber: {
+        value: '9658218873',
+        statusIndicator: {
+            system: 'https://fhir.hl7.org.uk/CodeSystem/UKCore-NHSNumberVerificationStatusEngland',
+            code: '01',
+            display: 'Number present and verified'
+        }
+    },
+    nationalInsuranceNumber: 'AA998877BB',
+    otherIdentifier: [
+        {
+            system: 'https://example.org/Id/client-id',
+            value: '00125791'
+        }
+    ]
 };
 
 const postRegisterResponse = await fetch(url, {
