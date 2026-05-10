@@ -563,7 +563,7 @@ The following MODS About Me is used throughout the following code examples. It i
         {
             "title": {
                 "code": "please-do-and-please-dont",
-                "display": "Please do and please dont"
+                "display": "Please do and please don't"
             },
             "content": "Please do speak to me respectfully and directly, even if others are present. I appreciate being included in conversations about my care and having things explained clearly, without rushing. Taking a calm and friendly approach helps me feel at ease.Please don’t assume that I have understood everything straight away. English is my second language, and while I manage well, I may need information repeated or explained in a different way. Avoid using unfamiliar terms without explanation, and please check that I am comfortable before moving on.Please do be patient if I need extra time to respond or make decisions. Please don’t make changes without letting me know, as unexpected changes can make me feel unsettled."
         },
