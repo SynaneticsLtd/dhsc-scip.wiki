@@ -576,7 +576,7 @@ const registerRequestBody = {
     homeAddress: {
         addressEntry1: "8 Box Road",
         addressEntry2: "London",
-        postCode: "W37JF",
+        postCode: "W3 7JF",
         country: {
             code: "GB",
             display: "United Kingdom of Great Britain and Northern Ireland"
@@ -659,7 +659,7 @@ var registerRequestBody = new
     {
         addressEntry1 = "8 Box Road",
         addressEntry2 = "London",
-        postCode = "W37JF",
+        postCode = "W3 7JF",
         country = new { code = "GB", display = "United Kingdom of Great Britain and Northern Ireland" }
     },
     nhsNumber = new
@@ -737,7 +737,7 @@ register_request_body = {
     "homeAddress": {
         "addressEntry1": "8 Box Road",
         "addressEntry2": "London",
-        "postCode": "W37JF",
+        "postCode": "W3 7JF",
         "country": {"code": "GB", "display": "United Kingdom of Great Britain and Northern Ireland"},
     },
     "nhsNumber": {
@@ -812,7 +812,7 @@ func main() {
         "homeAddress": map[string]any{
             "addressEntry1": "8 Box Road",
             "addressEntry2": "London",
-            "postCode":     "W37JF",
+            "postCode":     "W3 7JF",
             "country": map[string]string{"code": "GB", "display": "United Kingdom of Great Britain and Northern Ireland"},
         },
         "nhsNumber": map[string]any{
@@ -923,7 +923,7 @@ const registerRequestBody = {
     homeAddress: {
         addressEntry1: '8 Box Road',
         addressEntry2: 'London',
-        postCode: 'W37JF',
+        postCode: 'W3 7JF',
         country: {
             code: 'GB',
             display: 'United Kingdom of Great Britain and Northern Ireland'
