@@ -248,4 +248,4 @@ Incorrect token usage can result in:
 - [[Authentication – Getting a JSON Web Token]]  
 - [[Authentication – Configuring Mutual TLS]]  
 - [[Examples – MODS Adapter – Retrieving an About Me]]  
-- [[Examples – MODS Adapter – Registering a Subject of Care]]  
+- [[Examples – MODS Adapter – Registering a Patient]]
