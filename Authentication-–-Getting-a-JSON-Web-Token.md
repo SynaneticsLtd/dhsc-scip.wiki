@@ -164,6 +164,12 @@ const tokenAssertion: TokenAssertion = {
             }
         ]
     },
+    "pat": {
+        "fam": "Jinen",
+        "giv": "Amberley",
+        "nhs": "9449304920",
+        "dob": "1944-06-28"
+    },
     exp: now + 300,
     iat: now,
     jti: randomUUID()
@@ -236,7 +242,8 @@ var claims = new List<Claim>
     new("sub", "yhcr-sos"),
     new("ods", "ODS_CODE"),
     new("rsn", "1.1"),
-    new("usr", "{\"rol\":\"1\",\"fam\":\"USER_FAMILY_NAME\",\"giv\":\"USER_GIVEN_NAME\",\"org\":\"ODS_CODE\",\"ids\":[{\"sys\":\"LCL:ODS_CODE\",\"idc\":\"USER_ID\"}]}")
+    new("usr", "{\"rol\":\"1\",\"fam\":\"USER_FAMILY_NAME\",\"giv\":\"USER_GIVEN_NAME\",\"org\":\"ODS_CODE\",\"ids\":[{\"sys\":\"LCL:ODS_CODE\",\"idc\":\"USER_ID\"}]}"),
+    new("pat", "{\"fam\":\"Jinen\",\"giv\":\"Amberley\",\"nhs\":\"9449304920\",\"dob\":\"1944-06-28\"}")
 };
 
 var jwt = new JwtSecurityToken(
@@ -320,6 +327,12 @@ token_assertion = {
         "giv": "USER_GIVEN_NAME",
         "org": "ODS_CODE",
         "ids": [{"sys": "LCL:ODS_CODE", "idc": "USER_ID"}],
+    },
+    "pat": {
+        "fam": "Jinen",
+        "giv": "Amberley",
+        "nhs": "9449304920",
+        "dob": "1944-06-28",
     },
     "iat": now,
     "exp": now + 300,
@@ -406,6 +419,12 @@ func main() {
                 "sys": "LCL:ODS_CODE",
                 "idc": "USER_ID",
             }},
+        },
+        "pat": map[string]string{
+            "fam": "Jinen",
+            "giv": "Amberley",
+            "nhs": "9449304920",
+            "dob": "1944-06-28",
         },
         "iat": now.Unix(),
         "exp": now.Add(5 * time.Minute).Unix(),
