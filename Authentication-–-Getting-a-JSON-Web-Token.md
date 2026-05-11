@@ -131,6 +131,12 @@ interface TokenPayload {
       },
     ];
   };
+  pat?: {
+    nhs: string;
+    fam: string;
+    giv: string;
+    dob: string; // YYYY-MM-DD
+  }
 }
 
 type TokenAssertion = TokenPayload & {
