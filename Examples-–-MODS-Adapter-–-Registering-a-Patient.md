@@ -173,9 +173,9 @@ const tokenAssertion: TokenAssertion = {
     aud: 'IAM', // constant
     sub: 'yhcr-sos', // constant
     ods: 'ODS_CODE',
-    rsn: '1.1', // a valid reason for access code
+    rsn: '4', // a valid reason for access code
     usr: {
-        rol: '1',
+        rol: '5',
         fam: 'USER_FAMILY_NAME',
         giv: 'USER_GIVEN_NAME',
         org: 'ODS_CODE',
@@ -257,8 +257,8 @@ var claims = new List<Claim>
     new("aud", "IAM"),
     new("sub", "yhcr-sos"),
     new("ods", "ODS_CODE"),
-    new("rsn", "1.1"),
-    new("usr", "{\"rol\":\"1\",\"fam\":\"USER_FAMILY_NAME\",\"giv\":\"USER_GIVEN_NAME\",\"org\":\"ODS_CODE\",\"ids\":[{\"sys\":\"LCL:ODS_CODE\",\"idc\":\"USER_ID\"}]}")
+    new("rsn", "4"),
+    new("usr", "{\"rol\":\"5\",\"fam\":\"USER_FAMILY_NAME\",\"giv\":\"USER_GIVEN_NAME\",\"org\":\"ODS_CODE\",\"ids\":[{\"sys\":\"LCL:ODS_CODE\",\"idc\":\"USER_ID\"}]}")
 };
 
 var jwt = new JwtSecurityToken(
@@ -335,9 +335,9 @@ token_assertion = {
     "aud": "IAM",
     "sub": "yhcr-sos",
     "ods": "ODS_CODE",
-    "rsn": "1.1",
+    "rsn": "4",
     "usr": {
-        "rol": "1",
+        "rol": "5",
         "fam": "USER_FAMILY_NAME",
         "giv": "USER_GIVEN_NAME",
         "org": "ODS_CODE",
@@ -418,9 +418,9 @@ func main() {
         "aud":   "IAM",
         "sub":   "yhcr-sos",
         "ods":   "ODS_CODE",
-        "rsn":   "1.1",
+        "rsn":   "4",
         "usr": map[string]any{
-            "rol": "1",
+            "rol": "5",
             "fam": "USER_FAMILY_NAME",
             "giv": "USER_GIVEN_NAME",
             "org": "ODS_CODE",

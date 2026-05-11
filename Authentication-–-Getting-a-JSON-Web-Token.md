@@ -36,6 +36,7 @@ For connecting systems, the platform enforces **Role‑Based Access Control (RBA
 For all system-platform interactions, the platform uses:
 
 *   **National RBAC Role 4**
+*   **System/Robot**
 
 This role reflects access to extended information within a shared care context.
 
@@ -46,11 +47,13 @@ JWTs requested by connecting systems must include **one of the permitted reasons
 *   **1.1 Direct Care (Emergency)**
 *   **1.2 Direct Care (Non‑Emergency)**
 
-All access requests:
+All access requests made to the platform to retrieve data:
 
 *   Must be made **in the context of a specific patient**
 *   Must adhere to the **principle of minimum necessary access**
 *   Are audited by the platform
+
+> See [[Authentication – Using Tokens in Context]] for more information
 
 ## Token Claims (High Level)
 
@@ -66,7 +69,7 @@ A connecting system JWT includes claims that identify:
 
 These claims are validated during token issuance and again on each API request.
 
-> A detailed breakdown of all supported claims and validation rules is provided in the IAM design documentation (see References). Token requirements are **always** provided on pages that demonstrate specific platform API requests.
+> A detailed breakdown of all supported claims and validation rules is provided in the IAM design documentation (see References). Token requirements are **always** provided on pages that demonstrate specific API requests.
 
 ## Requesting a JSON Web Token
 
@@ -104,7 +107,7 @@ Each request:
 <summary><b>Typescript/Node</b></summary>
 
 ```typescript
-// Example - get a token to retrieve an About Me from the platform
+// Example - get a token to retrieve an About Me from the platform in patient context
 // Using node fetch (node.js v21 or higher) with undici Agent and jsonwebtoken: npm install undici jsonwebtoken
 
 import { Agent } from 'undici';
@@ -131,7 +134,7 @@ interface TokenPayload {
       },
     ];
   };
-  pat?: {
+  pat?: { // required for patient context
     nhs: string;
     fam: string;
     giv: string;

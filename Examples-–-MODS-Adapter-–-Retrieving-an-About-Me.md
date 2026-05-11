@@ -133,6 +133,12 @@ interface TokenPayload {
       },
     ];
   };
+  pat: { // required for patient context
+    nhs: string;
+    fam: string;
+    giv: string;
+    dob: string; // YYYY-MM-DD
+  }
 }
 
 type TokenAssertion = TokenPayload & {
@@ -153,7 +159,7 @@ const tokenAssertion: TokenAssertion = {
     aud: 'IAM', // constant
     sub: 'yhcr-sos', // constant
     ods: 'ODS_CODE',
-    rsn: '1.1', // a valid reason for access code
+    rsn: '1.1', // a valid reason for access code (patient context)
     usr: {
         rol: '1',
         fam: 'USER_FAMILY_NAME',
@@ -165,6 +171,12 @@ const tokenAssertion: TokenAssertion = {
                 idc: 'USER_ID' // can be email address
             }
         ]
+    },
+    pat: {
+        fam: "Jinen",
+        giv: "Amberley",
+        nhs: "9449304920",
+        dob: "1944-06-28"
     },
     exp: now + 300,
     iat: now,
@@ -238,7 +250,8 @@ var claims = new List<Claim>
     new("sub", "yhcr-sos"),
     new("ods", "ODS_CODE"),
     new("rsn", "1.1"),
-    new("usr", "{\"rol\":\"1\",\"fam\":\"USER_FAMILY_NAME\",\"giv\":\"USER_GIVEN_NAME\",\"org\":\"ODS_CODE\",\"ids\":[{\"sys\":\"LCL:ODS_CODE\",\"idc\":\"USER_ID\"}]}")
+    new("usr", "{\"rol\":\"1\",\"fam\":\"USER_FAMILY_NAME\",\"giv\":\"USER_GIVEN_NAME\",\"org\":\"ODS_CODE\",\"ids\":[{\"sys\":\"LCL:ODS_CODE\",\"idc\":\"USER_ID\"}]}"),
+    new("pat", "{\"fam\":\"Jinen\",\"giv\":\"Amberley\",\"nhs\":\"9449304920\",\"dob\":\"1944-06-28\"}")
 };
 
 var jwt = new JwtSecurityToken(
@@ -322,6 +335,12 @@ token_assertion = {
         "giv": "USER_GIVEN_NAME",
         "org": "ODS_CODE",
         "ids": [{"sys": "LCL:ODS_CODE", "idc": "USER_ID"}],
+    },
+    "pat": {
+        "fam": "Jinen",
+        "giv": "Amberley",
+        "nhs": "9449304920",
+        "dob": "1944-06-28",
     },
     "iat": now,
     "exp": now + 300,
@@ -408,6 +427,12 @@ func main() {
                 "sys": "LCL:ODS_CODE",
                 "idc": "USER_ID",
             }},
+        },
+        "pat": map[string]string{
+            "fam": "Jinen",
+            "giv": "Amberley",
+            "nhs": "9449304920",
+            "dob": "1944-06-28",
         },
         "iat": now.Unix(),
         "exp": now.Add(5 * time.Minute).Unix(),
@@ -510,6 +535,8 @@ The platform returns a FHIR response containing the relevant About Me components
 // Example - get an About Me from another platform data provider
 
 import { Agent } from 'undici';
+
+// TARGET_NHS_NUMBER === pat.nhs (in token claim)
 
 const url = `https://PLATFORM_FHIR_ENDPOINT_URL/fhir/r4/Observation?patient.identifier=https://fhir.nhs.uk/Id/nhs-number|${TARGET_NHS_NUMBER}&code=https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-ObservationCode-1|4&_tag=https://yhcr.nhs.uk/Source|${TARGET_ODS_CODE}`;
 

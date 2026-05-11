@@ -8,6 +8,7 @@
 - [[Authentication – Overview]]
 - [[Authentication – Configuring Mutual TLS]]
 - [[Authentication – Getting a JSON Web Token]]
+- [[Authentication – Using Tokens in Context]]
 
 ## Architecture
 - [[Architecture – Core Platform]]
