@@ -106,8 +106,8 @@ Typical examples:
 
 | Claim | Requirement |
 |------|-----------|
-| `usr.rol` | `4` (system / robot) or `5` (writer / manager) |
-| `rsn` | Appropriate reason for access (context‑dependent) |
+| `usr.rol` | `4` (system / robot) |
+| `rsn` | `5` |
 | `pat` | **Must NOT be present** |
 
 ### Key Behaviour
@@ -221,7 +221,8 @@ Without needing full user identity integration.
 
 ### Not in Patient Context
 
-✅ `usr.rol = 4` or `5`  
+✅ `usr.rol = 4`  
+✅ `rsn = 5`
 ✅ `pat` **must not be present**  
 ✅ Used for system or administrative operations.
 
