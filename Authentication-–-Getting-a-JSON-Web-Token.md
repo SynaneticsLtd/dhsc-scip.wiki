@@ -46,6 +46,7 @@ JWTs requested by connecting systems must include **one of the permitted reasons
 
 *   **1.1 Direct Care (Emergency)**
 *   **1.2 Direct Care (Non‑Emergency)**
+*   **5 Management/Writing Data** (only used with System/Robot role) 
 
 All access requests made to the platform to retrieve data:
 
