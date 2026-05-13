@@ -538,7 +538,7 @@ import { Agent } from 'undici';
 
 // TARGET_NHS_NUMBER === pat.nhs (in token claim)
 
-const url = `https://PLATFORM_FHIR_ENDPOINT_URL/fhir/r4/Observation?patient.identifier=https://fhir.nhs.uk/Id/nhs-number|${TARGET_NHS_NUMBER}&code=https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-ObservationCode-1|4&_tag=https://yhcr.nhs.uk/Source|${TARGET_ODS_CODE}`;
+const url = `https://PLATFORM_FHIR_ENDPOINT_URL/fhir/r4/Observation?patient.identifier=https://fhir.nhs.uk/Id/nhs-number|${TARGET_NHS_NUMBER}&code=https://metadata.phase2.synanetics.cloud/fhir/r4/CodeSystem/MODS-ObservationCode-1|4&_tag=https://yhcr.nhs.uk/Source|${TARGET_ODS_CODE}`;
 
 const getFhirAboutMeResponse = await fetch(url, {
     method: 'GET',
@@ -573,7 +573,7 @@ const fhirAboutMe = await getFhirAboutMeResponse.json();
 using System.Net.Http.Headers;
 using System.Security.Cryptography.X509Certificates;
 
-var url = $"https://PLATFORM_FHIR_ENDPOINT_URL/fhir/r4/Observation?patient.identifier=https://fhir.nhs.uk/Id/nhs-number|{TARGET_NHS_NUMBER}&code=https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-ObservationCode-1|4&_tag=https://yhcr.nhs.uk/Source|{TARGET_ODS_CODE}";
+var url = $"https://PLATFORM_FHIR_ENDPOINT_URL/fhir/r4/Observation?patient.identifier=https://fhir.nhs.uk/Id/nhs-number|{TARGET_NHS_NUMBER}&code=https://metadata.phase2.synanetics.cloud/fhir/r4/CodeSystem/MODS-ObservationCode-1|4&_tag=https://yhcr.nhs.uk/Source|{TARGET_ODS_CODE}";
 
 var caCertificate = X509Certificate2.CreateFromPem("ISSUER_CA_PEM");
 var clientCertificate = X509Certificate2.CreateFromEncryptedPem(
@@ -618,7 +618,7 @@ import httpx
 url = (
     "https://PLATFORM_FHIR_ENDPOINT_URL/fhir/r4/Observation"
     "?patient.identifier=https://fhir.nhs.uk/Id/nhs-number|TARGET_NHS_NUMBER"
-    "&code=https://metadata.phase2.scip.synanetics.cloud/fhir/r4/CodeSystem/MODS-ObservationCode-1|4"
+    "&code=https://metadata.phase2.synanetics.cloud/fhir/r4/CodeSystem/MODS-ObservationCode-1|4"
     "&_tag=https://yhcr.nhs.uk/Source|TARGET_ODS_CODE"
 )
 
