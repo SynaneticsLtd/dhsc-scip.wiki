@@ -545,6 +545,7 @@ const getFhirAboutMeResponse = await fetch(url, {
     headers: {
         Authorization: 'Bearer ACCESS_TOKEN', // token from previous step
         Accept: 'application/fhir+json'
+        // 'allow-invalid-resources': 'true' 💡 sometimes it is helpful to use this custom http header in non-production environments, especially if you get FHIR responses that suggest data could not be served from a data provider because it is invalid
     },
     dispatcher: new Agent({
         connect: {
@@ -598,6 +599,7 @@ using var httpClient = new HttpClient(handler);
 using var request = new HttpRequestMessage(HttpMethod.Get, url);
 request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "ACCESS_TOKEN");
 request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/fhir+json"));
+// request.Headers.TryAddWithoutValidation("allow-invalid-resources", "true"); // 💡 sometimes it is helpful to use this custom http header in non-production environments, especially if you get FHIR responses that suggest data could not be served from a data provider because it is invalid
 
 using var response = await httpClient.SendAsync(request);
 response.EnsureSuccessStatusCode();
@@ -633,6 +635,7 @@ with httpx.Client(verify=ssl_context) as client:
         headers={
             "Authorization": "Bearer ACCESS_TOKEN",
             "Accept": "application/fhir+json",
+            # "allow-invalid-resources": "true",  # 💡 sometimes it is helpful to use this custom http header in non-production environments, especially if you get FHIR responses that suggest data could not be served from a data provider because it is invalid
         },
     )
     response.raise_for_status()
@@ -684,6 +687,7 @@ func main() {
 
     req.Header.Set("Authorization", "Bearer ACCESS_TOKEN")
     req.Header.Set("Accept", "application/fhir+json")
+    // req.Header.Set("allow-invalid-resources", "true") // 💡 sometimes it is helpful to use this custom http header in non-production environments, especially if you get FHIR responses that suggest data could not be served from a data provider because it is invalid
 
     resp, err := client.Do(req)
     if err != nil {
