@@ -41,7 +41,7 @@ Hackdays **are not**:
 
 *   Production deployments
 *   Formal conformance testing
-*   Sales demonstrations
+*   Sales demonstrations or sales forums
 *   Complete or final implementations
 
 Outputs should be interpreted in the context of experimentation and learning.
@@ -86,3 +86,7 @@ Links to specific hackday pages are provided below and in the sidebar.
 ## May 2026
 
 👉 Leeds [[Hackday May 2026 – Overview, Plan and Outputs]]
+
+## July 2026
+
+👉 Leeds [[Hackday July 2026 – Overview, Plan and Outputs]]
