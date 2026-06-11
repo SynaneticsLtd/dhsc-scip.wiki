@@ -59,7 +59,7 @@ The following objectives define the integration scenarios to be tested during th
 
 1. **Hospital Passport Document Sharing** *(Supports Use Cases 1 and 2 – Quick Win)*  
    Enable hospital passport style documents to be made available to Shared Care Record platforms via FHIR (R4 and STU3) DocumentReference resources. This supports improved visibility of baseline needs and care context at admission and during transfers of care.  
-   **Note:** The SCIP environment used for this event is not an NRL producer.
+   **Note:** The SCIP environment used for this event is not an NRL producer but has comparable document discovery capabilities.
 
 2. **Discharge Summary Consumption** *(Supports Use Case 1 – Quick Win)*  
    Validate the provision of discharge summary documents from Shared Care Record platforms for consumption by a synthetic DSCR service. This aims to improve the consistency, completeness, and availability of discharge information.  
