@@ -10,7 +10,7 @@ The session brings together Shared Care Record providers and the SCIP technical 
 * **Duration:** 1 day  
 * **Format:** Technical workshop / hack day  
 * **Location:**  
-  20th July: **The Lbrary, NHS England, 7 and 8 Wellington Place, Leeds LS1 4AP**
+  20th July: **The Library, NHS England, 7 and 8 Wellington Place, Leeds LS1 4AP**
 
 ## Attendees
 
