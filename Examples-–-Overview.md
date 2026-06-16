@@ -54,6 +54,26 @@ The example shows both direct consumption of FHIR responses and optional transfo
 
 👉 See: [[Examples – MODS Adapter – Retrieving an About Me]]
 
+### Registering a Patient (FHIR native Data Provider)
+
+This example demonstrates how an organisation registers a patient (or patient contact) with SCIP using FHIR-native interactions.
+
+Registration does not move care data into the platform. Instead, it establishes a linkage between a centrally managed master patient record and the organisation’s local patient record, enabling the platform to identify which organisations may hold data for a given individual. This underpins accurate identity matching and supports SCIP’s federated data model.
+
+The interaction is implemented via a RESTful FHIR API and requires compliance with the SCIP FHIR Patient Profile. It is also used by the MODS Adapter, which abstracts FHIR complexity from DSCR systems, and occurs automatically for participants using Interweave Connect.
+
+👉 See: [[Examples – Data Provider – Registering a Patient]]
+
+### Urgent Care Home to Hospital Referral
+
+This example demonstrates how a referral is created and sent from a Digital Social Care Record (DSCR) system to a hospital provider via SCIP using a MODS Adapter.
+
+The interaction shows how care data is exchanged across organisational boundaries without being centrally stored. SCIP acts as a mediator, enabling secure, standardised data sharing between social care and secondary care systems while maintaining clear separation of responsibilities.
+
+It highlights the end‑to‑end flow of a referral, including creation, submission, transformation between MODS and FHIR formats, and receipt by the hospital system. This illustrates how the platform supports interoperability, traceability, and coordinated care across organisations.
+
+👉 See: [[Examples – MODS Adapter – Urgent Care Home to Hospital Referral]]
+
 ## What These Examples Are (and Are Not)
 
 These examples:
