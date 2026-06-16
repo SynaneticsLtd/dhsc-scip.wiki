@@ -148,6 +148,8 @@ Participants will:
 
 This validates the ability to support end-to-end, message-based workflows for digitally enabled transfers of care.
 
+👉: [[Examples - MODS Adapter - Urgent Care Home to Hospital Referral]]
+
 ## Resources Provided to Participants
 
 Before the event, participants will be provided with:
@@ -164,7 +166,7 @@ Before the event, participants will be provided with:
 Participants must, at a minimum:
 
 * Support **FHIR DocumentReference** for both data provision and data consumption  
-* Be able to serve the files or attachments that FHIR DocumentReference resources reference  
+* Be able to serve the files or attachments that the FHIR DocumentReference resources reference  
 * Be able to make HTTPS requests using Mutual TLS (👉: [[Onboarding – Access and Credentials]])  
 
 ### Test Environment Requirements
