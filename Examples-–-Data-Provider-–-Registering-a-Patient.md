@@ -980,7 +980,7 @@ func main() {
 
 ### Step 5: Process the Response (optional)
 
-On successful completion, a FHIR [Linkage](https://hl7.org/fhir/R4/linkage.html) resource is returned in the response body.
+On successful completion, a FHIR [Linkage](https://hl7.org/fhir/R4/linkage.html) resource is returned in the response body (HTTP Status Code will be either `200 OK` or `201 Created`).
 
 `Linkage` resources are administrative artifacts within the SCIP FHIR store that define the relationship between a regional master patient record and its corresponding source patient records maintained by local data providers. They do not contain clinical data, but act purely as a means of linking records for the same individual across organisations.
 
