@@ -127,7 +127,7 @@ Participants will:
 This validates the ability to consume event-driven notifications and support timely awareness of care transitions.
 
 👉 See: [Placing a Subscription (Referrer)](Examples-–-MODS-Adapter-–-Urgent-Care-Home-to-Hospital-Referral#step-3-placing-a-subscription-referrer)  
-👉 See: [[Examples – MODS Adapter – Urgent Care Home to Hospital Referral#step-4-sending-a-subscription-notification-referral-recipient]]
+👉 See: [Publishing a Subscription Notification (Referral Recipient)](Examples-–-MODS-Adapter-–-Urgent-Care-Home-to-Hospital-Referral#step-4-sending-a-subscription-notification-referral-recipient)
 
 ### Demonstrating Structured Data Integration (Optional)
 
