@@ -603,7 +603,7 @@ The MODS Adapter:
 
 ##### Example MODS Referral Request
 
-The following MODS About Me is used throughout the following code examples. It is included once to save repetition and is referenced by the variable/constant MODS_REFERRAL_REQUEST
+The following MODS Referral Request is used throughout the following code examples. It is included once to save repetition and is referenced by the variable/constant MODS_REFERRAL_REQUEST
 
 <details>
 <summary><b>MODS Referral Request (JSON)</b></summary>

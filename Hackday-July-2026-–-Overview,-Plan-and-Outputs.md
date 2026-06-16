@@ -98,17 +98,20 @@ During the hack day, participants will complete the following activities.
 
 Each participating Shared Care Record provider will:
 
+- Use the SCIP platform to register patients
 - Use the SCIP platform and their own Shared Care Record solution to  
   - Make documents available for retrieval by a connected consumer  
 
 This validates the ability to provide documents using the SCIP platform for downstream consumption.
 
+👉 See: [Data Provider - Register a Patient](Examples-–-Data-Provider-–-Registering-a-Patient) 
+
 ### Demonstrating Data Consumption
 
 Participants will also:
 
-- Retrieve Hospital Passport and Discharge Summary documents from the SCIP platform  
-- Surface retrieved documents within their respective user interfaces, for example Shared Care Record portals or DSCR applications  
+- Retrieve Hospital Passport or and Discharge Summary documents from the SCIP platform  
+- Surface retrieved documents within their respective user interfaces, for example Shared Care Record portals or DSCR applications    
 
 This demonstrates effective document consumption and visibility across participating systems.
 
