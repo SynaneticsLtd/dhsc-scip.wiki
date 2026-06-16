@@ -26,6 +26,7 @@
 - [[Examples – MODS Adapter – Publishing an About Me]]
 - [[Examples – MODS Adapter – Retrieving an About Me]]
 - [[Examples – MODS Adapter – Urgent Care Home to Hospital Referral]]
+- [[Examples – Data Provider – Registering a Patient]]
 
 ## Hackdays & Events
 - [[Hackdays – Overview]]
