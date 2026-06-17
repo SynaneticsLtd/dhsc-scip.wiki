@@ -74,6 +74,18 @@ It highlights the end‑to‑end flow of a referral, including creation, submiss
 
 👉 See: [[Examples – MODS Adapter – Urgent Care Home to Hospital Referral]]
 
+### Retrieving Patient Documents
+
+This example demonstrates how a consuming application retrieves document metadata and content via SCIP.
+
+The interaction shows how documents are accessed across organisational boundaries without being centrally stored. SCIP acts as a broker, federating requests to onboarded Data Providers and enabling secure, standardised access to records such as Hospital Passports and other documents.
+
+It highlights the end‑to‑end flow of document retrieval, including querying for DocumentReference resources and retrieving associated Binary content. This illustrates how the platform supports a federated data model, enabling interoperability while allowing organisations to retain control of their data.
+
+The example also reflects how the central platform exposes FHIR R4 APIs, while Data Providers may offer FHIR STU3 endpoints that can be queried directly, supporting flexible integration approaches.
+
+👉 See: [[Examples – Data Consumer – Retrieving Patient Documents]]
+
 ## What These Examples Are (and Are Not)
 
 These examples:
