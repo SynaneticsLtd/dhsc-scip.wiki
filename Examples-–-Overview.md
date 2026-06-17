@@ -1,10 +1,10 @@
 ## Overview
 
-The pages in this section provide **illustrative examples** of how a consuming system may interact with the Social Care Interoperability Platform using a **MODS Adapter**.
+The pages in this section provide **illustrative examples** of how a consuming system may interact with the Social Care Interoperability Platform using a **MODS Adapter** or using **FHIR**.
 
 Each example demonstrates the *shape of an end‑to‑end interaction*, from authentication through to application‑level handling of results. They are intended to support understanding, exploration, and learning, particularly in the context of hackdays and connectathons, rather than to prescribe a single correct implementation.
 
-All person‑related information used in the examples (including NHS Numbers and demographics) is **synthetic** and provided solely for testing and demonstration purposes.
+📢 **All person‑related information used in the examples (including NHS Numbers and demographics) is synthetic and provided solely for testing and demonstration purposes.**
 
 ## Purpose of the Examples
 
