@@ -21,13 +21,13 @@
 
 ## Examples & Patterns
 - [[Examples – Overview]]
+- [[Examples – Data Consumer – Retrieving Patient Documents]]
+- [[Examples – Data Provider – Registering a Patient]]
 - [[Examples – MODS Adapter – Registering a Patient]]
-- [[Examples – MODS Adapter – Tracing a Patient's NHS Number]]
 - [[Examples – MODS Adapter – Publishing an About Me]]
 - [[Examples – MODS Adapter – Retrieving an About Me]]
+- [[Examples – MODS Adapter – Tracing a Patient's NHS Number]]
 - [[Examples – MODS Adapter – Urgent Care Home to Hospital Referral]]
-- [[Examples – Data Provider – Registering a Patient]]
-- [[Examples – Data Consumer – Retrieving Patient Documents]]
 
 ## Hackdays & Events
 - [[Hackdays – Overview]]
