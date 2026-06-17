@@ -11,6 +11,8 @@ This scenario focuses on:
 * Transformation between MODS and FHIR representations to support interoperability
 * End‑to‑end traceability of a referral from creation to receipt and processing
 
+📢 **All Person related information, including NHS Numbers, Demographics etc. in this document are SYNTHETIC**
+
 ## 2. Related Documentation and Resources
 
 The following documentation and resources are relevant to this example:

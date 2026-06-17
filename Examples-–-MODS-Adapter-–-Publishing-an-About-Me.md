@@ -4,6 +4,8 @@ This page provides an illustrative example of how a system might **create or pub
 
 The example demonstrates the **end‑to‑end flow** from preparing data within a source system, through authentication and submission to the platform, to confirmation of successful persistence. It is intended to show the *shape* of the interaction rather than a single mandated implementation.
 
+📢 **All Person related information, including NHS Numbers, Demographics etc. in this document are SYNTHETIC**
+
 ## 2. Related Documentation and Resources
 
 The following documentation and resources are relevant to this example:

@@ -12,6 +12,8 @@ SCIP supports registration via a RESTful FHIR API, enabling real-time submission
 
 All registration methods require compliance with the [SCIP FHIR Patient Profile](https://ig.phase2.scip.synanetics.cloud/StructureDefinition-MODS-Patient.html), ensuring consistency, data quality, and alignment with SCIP FHIR standards.
 
+📢 **All Person related information, including NHS Numbers, Demographics etc. in this document are SYNTHETIC**
+
 ## 2. Related Documentation and Resources
 
 The following documentation and resources are relevant to this example:
