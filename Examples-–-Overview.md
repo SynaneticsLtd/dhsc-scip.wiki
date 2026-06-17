@@ -86,6 +86,18 @@ The example also reflects how the central platform exposes FHIR R4 APIs, while D
 
 👉 See: [[Examples – Data Consumer – Retrieving Patient Documents]]
 
+### Retrieving FHIR Resources
+
+This example demonstrates how a consuming application retrieves FHIR R4 resources via SCIP.
+
+The interaction shows how data is accessed across organisational boundaries using a federated model, without being centrally stored. SCIP acts as a broker, enabling secure and standardised querying of data held by onboarded Data Providers using native FHIR semantics.
+
+It highlights the end‑to‑end flow of resource retrieval, including the use of standard FHIR search parameters to filter results, and advanced query capabilities such as _include and _revinclude to retrieve related resources in a single interaction. This illustrates how the platform supports flexible, scalable data access patterns across multiple organisations.
+
+The example also reflects how these search patterns can be applied consistently across different FHIR resource types, supporting interoperability and efficient data retrieval across the platform.
+
+👉 See: [[Examples – Data Consumer – Retrieving FHIR Resources]]
+
 ## What These Examples Are (and Are Not)
 
 These examples:

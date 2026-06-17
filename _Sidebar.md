@@ -21,6 +21,7 @@
 
 ## Examples & Patterns
 - [[Examples – Overview]]
+- [[Examples – Data Consumer – Retrieving FHIR Resources]]
 - [[Examples – Data Consumer – Retrieving Patient Documents]]
 - [[Examples – Data Provider – Registering a Patient]]
 - [[Examples – MODS Adapter – Registering a Patient]]
