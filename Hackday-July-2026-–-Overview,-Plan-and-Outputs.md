@@ -6,7 +6,7 @@ The session brings together Shared Care Record providers and the SCIP technical 
 
 ## Where and When
 
-* **Date:** 20th July 2026  
+* **Date:** Date TBC 
 * **Duration:** 1 day  
 * **Format:** Technical workshop / hack day  
 * **Location:**  
