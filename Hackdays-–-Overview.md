@@ -86,7 +86,3 @@ Links to specific hackday pages are provided below and in the sidebar.
 ## May 2026
 
 👉 Leeds [[Hackday May 2026 – Overview, Plan and Outputs]]
-
-## July 2026
-
-👉 Leeds [[Hackday July 2026 – Overview, Plan and Outputs]]
