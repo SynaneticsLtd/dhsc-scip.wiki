@@ -33,7 +33,6 @@
 ## Hackdays & Events
 - [[Hackdays – Overview]]
 - [[Hackday May 2026 – Overview, Plan and Outputs]]
-- [[Hackday July 2026 – Overview, Plan and Outputs]]
 
 ## Reference
 - [[Glossary]]
